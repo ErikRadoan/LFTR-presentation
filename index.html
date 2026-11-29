@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Názov prezentácie</title>
+<!--
+ PREZENTAČNÝ ZÁKLAD (static, bez knižníc) — pre GitHub Pages: dať index.html + priečinok img/ vedľa seba.
+ NÁVOD PRE EDITOROV (človek / agent):
+  * Každý slide je <section class="slide LAYOUT" data-section="Názov sekcie">. Poradie v súbore = poradie v prezentácii.
+  * Layouty: title | divider | content (text + obrázok) | figures (2-4 obrázky v mriežke) | bullets | equation | table | sources | end
+  * Obrázok: <figure><img src="img/xxx.png" alt=""><figcaption>…</figcaption></figure>. Bez <img> sa zobrazí prázdny rám (placeholder).
+  * Grafy zo skriptov (PLOT_STYLE.md) majú priehľadné pozadie + biele písmo => tmavá téma je predvolená. Svetlá téma: kláves T.
+  * URL #slide=N otvorí slide N (ako v starej prezentácii). Ovládanie: ← → / medzerník / PgUp PgDn / Home End /
+    O = prehľad / F = celá obrazovka / T = téma / klik na pravú/ľavú tretinu / swipe.
+  * Tlač do PDF: Ctrl+P (1 slide = 1 strana, 16:9, na výšku nie).
+  * Slide je pevný 1280×720 a škáluje sa na okno — rozmery písma v px sú teda "logické".
+-->
+<style>
+/* ===== Témy (len plošné farby, žiadne gradienty) ===== */
+:root{
+  --bg:#1c1f26; --panel:#242832; --ink:#f2f4f7; --muted:#9aa4b2; --rule:#3a4150; --accent:#7fb3e6;
+  --font:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif; --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+:root[data-theme="light"]{ --bg:#ffffff; --panel:#f3f4f6; --ink:#16191f; --muted:#5b6573; --rule:#c9ced6; --accent:#1f5fa8; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;font-family:var(--font)}
+/* ===== Pódium: pevných 1280×720, škálované JS-om ===== */
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);color:var(--ink);overflow:hidden}
+.slide{position:absolute;inset:0;padding:72px 88px 64px;display:none;flex-direction:column}
+.slide.active{display:flex}
+/* Hlavička a pätička (pridávané JS-om z data-section a poradia) */
+.tag{position:absolute;left:88px;top:28px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.counter{position:absolute;right:88px;bottom:24px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.foot{position:absolute;left:88px;bottom:24px;font-size:15px;color:var(--muted)}
+#bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .2s}
+/* ===== Typografia ===== */
+h1{font-family:var(--serif);font-weight:600;font-size:54px;line-height:1.15}
+h2{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.2;padding-bottom:14px;margin:18px 0 26px;border-bottom:1px solid var(--rule)}
+p,li{font-size:26px;line-height:1.45}
+p+p{margin-top:16px}
+ul{padding-left:30px} li+li{margin-top:12px}
+b,strong{font-weight:600} em{color:var(--muted)}
+figcaption{font-size:17px;color:var(--muted);margin-top:8px}
+.body{flex:1;min-height:0;display:flex;gap:48px}
+.body>*{min-width:0}
+/* ===== Figúra / placeholder ===== */
+figure{display:flex;flex-direction:column;min-height:0;min-width:0}
+figure img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:left top}
+figure:not(:has(img)):before{content:"[ obrázok ]";flex:1;display:flex;align-items:center;justify-content:center;border:1px dashed var(--rule);color:var(--muted);font-size:20px;min-height:200px}
+/* ===== Layouty ===== */
+.title{justify-content:center}
+.title h1{max-width:1000px} .title .meta{margin-top:40px;color:var(--muted);font-size:24px;line-height:1.5}
+.title hr{width:96px;border:0;border-top:3px solid var(--accent);margin:32px 0 0}
+.divider{justify-content:center}
+.divider .num{font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.divider h1{margin-top:12px;max-width:900px}
+.content .text{flex:0 0 42%} .content figure{flex:1}
+.content.flip .body{flex-direction:row-reverse}
+.figures .grid{flex:1;min-height:0;display:grid;gap:28px 36px;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+.figures.three .grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
+.figures.one .grid{grid-template-columns:1fr}
+.equation .eq{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+.equation .formula{font-family:var(--serif);font-style:italic;font-size:56px}
+.equation .where{font-size:22px;color:var(--muted);text-align:center}
+table{border-collapse:collapse;width:100%;font-size:22px}
+th,td{text-align:left;padding:8px 14px;border-bottom:1px solid var(--rule)} th{color:var(--muted);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.06em}
+.table .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.sources li{font-size:20px;line-height:1.4}
+.end{justify-content:center;align-items:flex-start}
+/* ===== Prehľad (kláves O) ===== */
+body.overview #stage{width:auto;height:auto;transform:none!important;position:static;overflow:auto;background:var(--panel)}
+body.overview{overflow:auto;background:var(--panel)}
+body.overview .slide{position:relative;display:flex;width:1280px;height:720px;zoom:.25;margin:12px;float:left;outline:1px solid var(--rule);background:var(--bg);cursor:pointer}
+body.overview .tag,body.overview #bar{display:none}
+/* ===== Tlač: 1 slide = 1 strana ===== */
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{overflow:visible;background:#fff} #stage{position:static;transform:none!important;width:1280px;height:auto;overflow:visible}
+  .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+  #bar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ═════════ 1 · TITULNÝ SLIDE ═════════ -->
+<section class="slide title" data-section="">
+  <h1>Názov prezentácie na dva riadky, ak je to potrebné</h1>
+  <hr>
+  <div class="meta">Erik M.<br>Škola / fakulta, mesto · 2026</div>
+</section>
+
+<!-- ═════════ SEKCIA 01 ═════════ -->
+<section class="slide divider" data-section="">
+  <div class="num">Sekcia 01</div>
+  <h1>Názov sekcie</h1>
+</section>
+
+<!-- Text + obrázok (pre prehodenie strán pridať class "flip") -->
+<section class="slide content" data-section="Sekcia 01">
+  <h2>Nadpis slidu</h2>
+  <div class="body">
+    <div class="text">
+      <p>Úvodný odsek s <b>kľúčovým pojmom</b> zvýrazneným tučným písmom.</p>
+      <p>Druhý odsek s doplňujúcim vysvetlením.</p>
+    </div>
+    <figure><img src="" alt="" hidden><figcaption>Obr. 1 — popis grafu (zdroj: vlastná produkcia)</figcaption></figure>
+  </div>
+</section>
+
+<!-- Odrážky -->
+<section class="slide bullets" data-section="Sekcia 01">
+  <h2>Nadpis s odrážkami</h2>
+  <ul>
+    <li>Prvý bod</li>
+    <li>Druhý bod s <em>vedľajším dôrazom</em></li>
+    <li>Tretí bod</li>
+  </ul>
+</section>
+
+<!-- Mriežka obrázkov: triedy "one" | (predvolene 2) | "three"; počet <figure> je ľubovoľný -->
+<section class="slide figures" data-section="Sekcia 01">
+  <h2>Porovnanie dvoch grafov</h2>
+  <div class="grid">
+    <figure><img src="" alt="" hidden><figcaption>Graf A</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Graf B</figcaption></figure>
+  </div>
+</section>
+
+<!-- Rovnica -->
+<section class="slide equation" data-section="Sekcia 01">
+  <h2>Kľúčový vzťah</h2>
+  <div class="eq">
+    <div class="formula">η(E) = ν(E) · σ<sub>f</sub>(E) / σ<sub>a</sub>(E)</div>
+    <div class="where">η — počet nových neutrónov na jednu absorpciu; ν — neutróny na štiepenie; σ — účinný prierez</div>
+  </div>
+</section>
+
+<!-- Tabuľka parametrov (dva stĺpce tabuliek) -->
+<section class="slide table" data-section="Sekcia 01">
+  <h2>Parametre simulácií</h2>
+  <div class="cols">
+    <table><tr><th colspan="2">Geometria a palivo</th></tr>
+      <tr><td>Parameter</td><td>hodnota</td></tr><tr><td>Parameter</td><td>hodnota</td></tr></table>
+    <table><tr><th colspan="2">Nastavenia Monte Carlo</th></tr>
+      <tr><td>Parameter</td><td>hodnota</td></tr><tr><td>Parameter</td><td>hodnota</td></tr></table>
+  </div>
+</section>
+
+<!-- ═════════ SEKCIA 02 ═════════ -->
+<section class="slide divider" data-section="">
+  <div class="num">Sekcia 02</div>
+  <h1>Ďalšia sekcia</h1>
+</section>
+
+<section class="slide content flip" data-section="Sekcia 02">
+  <h2>Slide s obrázkom vľavo</h2>
+  <div class="body">
+    <div class="text"><p>Text vpravo od obrázka.</p></div>
+    <figure><img src="" alt="" hidden><figcaption>Obr. 2 — popis</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═════════ ZÁVER ═════════ -->
+<section class="slide end" data-section="">
+  <h1>Ďakujem za pozornosť</h1>
+  <div class="meta" style="margin-top:28px;color:var(--muted);font-size:24px">Erik M. · 2026</div>
+</section>
+
+<section class="slide sources" data-section="Zdroje">
+  <h2>Zdroje</h2>
+  <ul>
+    <li><b>Simulácie</b> — OpenMC Monte Carlo Particle Transport Code, openmc.org</li>
+    <li><b>Jadrové dáta</b> — ENDF/B-VIII.0, nndc.bnl.gov/endf</li>
+    <li><b>Vlastná produkcia</b> — grafy a simulačné výsledky, 2025–2026</li>
+  </ul>
+</section>
+
+<div id="bar"></div>
+</div><!-- /#stage -->
+
+<script>
+/* ===== Logika prezentácie ===== */
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const N = slides.length;
+let cur = 0;
+
+/* Pätička: sekcia (hore vľavo), číslo slidu (dole vpravo). Titulný a záverečný slide ich nemajú. */
+slides.forEach((s, i) => {
+  const sec = s.dataset.section;
+  if (sec) s.insertAdjacentHTML('beforeend', `<div class="tag">${sec}</div>`);
+  if (!s.classList.contains('title')) s.insertAdjacentHTML('beforeend', `<div class="counter">${i + 1} / ${N}</div>`);
+  /* skryté <img src=""> sa neukazujú -> platí placeholder; ak má img src, hidden sa odstráni */
+  s.querySelectorAll('img[hidden]').forEach(im => { if (im.getAttribute('src')) im.hidden = false; else im.remove(); });
+});
+
+/* Škálovanie 1280×720 na okno */
+function fit() {
+  if (document.body.classList.contains('overview')) return;
+  const k = Math.min(innerWidth / 1280, innerHeight / 720);
+  stage.style.transform = `scale(${k}) translate(-50%,-50%)`;
+}
+addEventListener('resize', fit);
+
+/* Navigácia + hash (#slide=N, 1-based) */
+function go(i, push = true) {
+  cur = Math.max(0, Math.min(N - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+  document.getElementById('bar').style.width = (N > 1 ? cur / (N - 1) * 100 : 100) + '%';
+  if (push) history.replaceState(null, '', '#slide=' + (cur + 1));
+}
+function fromHash() { const m = location.hash.match(/slide=(\d+)/); go(m ? +m[1] - 1 : 0, false); }
+addEventListener('hashchange', fromHash);
+
+function overview(on) {
+  document.body.classList.toggle('overview', on);
+  if (on) { slides.forEach(s => s.classList.add('active')); stage.style.transform = ''; }
+  else { go(cur); fit(); }
+}
+
+addEventListener('keydown', e => {
+  const ov = document.body.classList.contains('overview');
+  if (e.key === 'o' || e.key === 'O') return overview(!ov);
+  if (e.key === 'Escape' && ov) return overview(false);
+  if (ov) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(N - 1);
+  else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (e.key === 't' || e.key === 'T') {
+    const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light';
+  }
+});
+
+/* Klik: ľavá tretina späť, zvyšok dopredu; v prehľade klik otvorí slide */
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('overview')) {
+    const s = e.target.closest('.slide'); if (s) { cur = slides.indexOf(s); overview(false); go(cur); } return;
+  }
+  if (e.target.closest('a')) return;
+  go(e.clientX < innerWidth / 3 ? cur - 1 : cur + 1);
+});
+/* Swipe */
+let x0 = null;
+addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+
+fit(); fromHash();
+</script>
+</body>
+</html>
