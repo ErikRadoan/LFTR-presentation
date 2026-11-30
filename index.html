@@ -75,6 +75,34 @@ body.overview #stage{width:auto;height:auto;transform:none!important;position:st
 body.overview{overflow:auto;background:var(--panel)}
 body.overview .slide{position:relative;display:flex;width:1280px;height:720px;zoom:.25;margin:12px;float:left;outline:1px solid var(--rule);background:var(--bg);cursor:pointer}
 body.overview .tag,body.overview #bar{display:none}
+
+/* ===== Slide s krokmi (data-steps="N"): každé kliknutie = 1 krok; JS nastaví classy st1..stN (kumulatívne) a data-st (presný krok) ===== */
+.budget .stagebox{flex:1;min-height:0;position:relative}
+.budget svg{width:100%;height:100%}
+.budget .pos{transition:transform .8s cubic-bezier(.4,0,.2,1)}          /* vonkajšia skupina = poloha (X) */
+.budget .shape{transition:opacity .6s, transform .6s;transform-box:fill-box;transform-origin:center}  /* vnútorná = miznutie */
+.budget .nfill{fill:var(--accent)} .budget .nring{fill:none;stroke:var(--accent);stroke-width:3}
+.budget .nlab{fill:var(--bg);font-family:var(--serif);font-style:italic;font-size:40px;text-anchor:middle;dominant-baseline:central}
+/* polohy (user units viewBox 1104×400): krok 0 -> tri neutróny, 1 -> A zmizne, 2 -> B zmizne, 3+ -> C sa posunie doľava pre text */
+.budget .A{transform:translate(362px,170px)} .budget .B{transform:translate(552px,170px)} .budget .C{transform:translate(742px,170px)}
+.budget.st1 .B{transform:translate(462px,170px)} .budget.st1 .C{transform:translate(642px,170px)}
+.budget.st2 .B{transform:translate(552px,170px)} .budget.st2 .C{transform:translate(552px,170px)}
+.budget.st3 .C{transform:translate(220px,170px)}
+.budget.st1 .A .shape{opacity:0;transform:scale(.4)}
+.budget.st2 .B .shape{opacity:0;transform:scale(.4)}
+.budget.st1 .B{transform:translate(462px,170px)} .budget.st2 .B{transform:translate(552px,170px)}
+.budget .loss{opacity:0;transform:translateX(-24px);transition:opacity .6s .25s, transform .6s .25s;font-size:32px;fill:var(--ink)}
+.budget .lline{stroke:var(--rule);stroke-width:2;opacity:0;transition:opacity .6s .25s}
+.budget.st3 .lline{opacity:1}
+.budget.st3 .l1,.budget.st4 .l2,.budget.st5 .l3{opacity:1;transform:none}
+.budget.st4 .l1,.budget.st5 .l1,.budget.st5 .l2{opacity:1;transform:none}
+/* popisok pod neutrónmi: presne jeden z c0..c3 je viditeľný podľa kroku */
+.budget .caps{height:92px;position:relative;text-align:center}
+.budget .cap{position:absolute;inset:0;opacity:0;transition:opacity .5s;font-size:28px;line-height:1.35}
+.budget .cap small{display:block;font-size:22px;color:var(--muted);margin-top:6px}
+.budget[data-st="0"] .c0,.budget[data-st="1"] .c1,.budget[data-st="2"] .c2,
+.budget[data-st="3"] .c3,.budget[data-st="4"] .c3,.budget[data-st="5"] .c3{opacity:1}
+
 /* ===== Tlač: 1 slide = 1 strana ===== */
 @page{size:1280px 720px;margin:0}
 @media print{
@@ -101,6 +129,35 @@ body.overview .tag,body.overview #bar{display:none}
     <figure><img src="img/eta_thermal_comparison.png" alt=""><figcaption>Obr. 1 — Počet nových neutrónov na jednu absorpciu η v tepelnej oblasti: <sup>233</sup>U, <sup>235</sup>U, <sup>239</sup>Pu (ENDF/B-VIII.0, vlastná produkcia)</figcaption></figure>
   </div>
 </section>
+<!-- 1.1b · NEUTRÓNOVÝ ROZPOČET — animovaný slide, 5 krokov (klik): 1 zmizne neutrón #1, 2 zmizne neutrón #2, 3–5 sa ukážu straty.
+     Polohy/animácie: CSS vyššie (.budget). Kroky: data-steps="5". -->
+<section class="slide budget" data-section="1 · Intro" data-steps="5" data-st="0">
+  <h2>The neutron budget</h2>
+  <div class="stagebox">
+    <svg viewBox="0 0 1104 400" aria-label="Neutrónový rozpočet">
+      <!-- neutrón A: plný -->
+      <g class="pos A"><g class="shape"><circle r="62" class="nfill"/><text class="nlab">n</text></g></g>
+      <!-- neutrón B: plný -->
+      <g class="pos B"><g class="shape"><circle r="62" class="nfill"/><text class="nlab">n</text></g></g>
+      <!-- neutrón C: 0,3 = okraj + výsek 108° (30 % kruhu) od hora v smere hodín -->
+      <g class="pos C"><g class="shape"><circle r="62" class="nring"/><path class="nfill" d="M0,0 L0,-62 A62,62 0 0 1 58.96,19.16 Z"/></g></g>
+      <!-- text strát vedľa C (krok 3, 4, 5) -->
+      <g transform="translate(360,170)">
+        <line class="lline" x1="-20" y1="-70" x2="-20" y2="70"/>
+        <text class="loss l1" x="0" y="-52" dominant-baseline="central">Parasitic absorption of poisons</text>
+        <text class="loss l2" x="0" y="0" dominant-baseline="central">Leakage</text>
+        <text class="loss l3" x="0" y="52" dominant-baseline="central">Protactinium absorption</text>
+      </g>
+    </svg>
+  </div>
+  <div class="caps">
+    <div class="cap c0"><b>η ≈ 2.3</b> neutrons per absorption<small>2.29 for ²³³U in a thermal spectrum</small></div>
+    <div class="cap c1"><b>1.3</b> left<small>1 neutron keeps the chain reaction going</small></div>
+    <div class="cap c2"><b>0.3</b> left<small>1 neutron breeds new fuel (²³²Th → ²³³U)</small></div>
+    <div class="cap c3"><b>0.3</b> neutrons available for all losses</div>
+  </div>
+</section>
+
 <!-- 1.2 · 0:30 · SMR do 300 MWe (IAEA); prečo soľný tóriový reaktor sedí; veľkosť ako páka -->
 <section class="slide content" data-section="1 · Intro">
   <h2>Small modular reactors</h2>
@@ -264,10 +321,25 @@ function fit() {
 }
 addEventListener('resize', fit);
 
+/* ===== Kroky vnútri slidu (data-steps="N"): klik/šípka najprv posúva kroky, až potom ide na ďalší slide ===== */
+let step = 0;
+const stepsOf = s => +s.dataset.steps || 0;
+function applyStep(s, n) {                       // nastaví kumulatívne classy st1..stN + presný krok data-st
+  for (let i = 1; i <= stepsOf(s); i++) s.classList.toggle('st' + i, i <= n);
+  s.dataset.st = n;
+}
+function setStep(n) { step = n; applyStep(slides[cur], n); }
+function next() { stepsOf(slides[cur]) > step ? setStep(step + 1) : go(cur + 1); }
+function prev() { step > 0 ? setStep(step - 1) : go(cur - 1, true, true); }  // späť do stepped slidu = jeho konečný stav
+const finishAll = on => slides.forEach(s => { if (stepsOf(s)) applyStep(s, on ? stepsOf(s) : (s === slides[cur] ? step : 0)); });
+addEventListener('beforeprint', () => finishAll(true));   // tlač/PDF = konečný stav krokov
+addEventListener('afterprint', () => finishAll(false));
+
 /* Navigácia + hash (#slide=N, 1-based) */
-function go(i, push = true) {
+function go(i, push = true, atEnd = false) {
   cur = Math.max(0, Math.min(N - 1, i));
   slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+  step = atEnd ? stepsOf(slides[cur]) : 0; if (stepsOf(slides[cur])) applyStep(slides[cur], step);
   document.getElementById('bar').style.width = (N > 1 ? cur / (N - 1) * 100 : 100) + '%';
   if (push) history.replaceState(null, '', '#slide=' + (cur + 1));
 }
@@ -276,7 +348,7 @@ addEventListener('hashchange', fromHash);
 
 function overview(on) {
   document.body.classList.toggle('overview', on);
-  if (on) { slides.forEach(s => s.classList.add('active')); stage.style.transform = ''; }
+  if (on) { slides.forEach(s => s.classList.add('active')); finishAll(true); stage.style.transform = ''; }
   else { go(cur); fit(); }
 }
 
@@ -285,8 +357,8 @@ addEventListener('keydown', e => {
   if (e.key === 'o' || e.key === 'O') return overview(!ov);
   if (e.key === 'Escape' && ov) return overview(false);
   if (ov) return;
-  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
-  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') go(0);
   else if (e.key === 'End') go(N - 1);
   else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
@@ -301,12 +373,12 @@ document.addEventListener('click', e => {
     const s = e.target.closest('.slide'); if (s) { cur = slides.indexOf(s); overview(false); go(cur); } return;
   }
   if (e.target.closest('a')) return;
-  go(e.clientX < innerWidth / 3 ? cur - 1 : cur + 1);
+  e.clientX < innerWidth / 3 ? prev() : next();
 });
 /* Swipe */
 let x0 = null;
 addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
-addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) dx < 0 ? next() : prev(); x0 = null; });
 
 fit(); fromHash();
 </script>
