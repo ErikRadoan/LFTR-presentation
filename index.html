@@ -167,6 +167,12 @@ body.overview .tag,body.overview #bar{display:none}
 .geo .sym{font-family:var(--serif);font-style:italic;font-weight:600} .geo .onsalt{fill:#14171c}
 .geo .ttl{font-size:30px;font-weight:600;text-anchor:middle} .geo .sub{font-size:24px;fill:var(--muted);text-anchor:middle}
 
+/* ===== Slide s článkom (.paper): text vľavo, prvá strana článku vpravo ===== */
+.paper .text{flex:1}
+.paper figure{flex:0 0 400px}
+.paper figure img{object-position:center top;outline:1px solid var(--rule)}
+.paper figcaption{font-size:16px;text-align:center} .paper figcaption a{color:inherit;text-decoration:underline}
+
 
 /* ===== Dva obrázky na slide (.figures.two): na začiatku je prvý veľký, po kliknutí sa zmenší a druhý zväčší (flex-grow animácia) ===== */
 .figures.two .grid{display:flex;gap:36px;align-items:flex-start}
@@ -300,11 +306,19 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
   </div>
 </section>
 <!-- 2.3 · 0:40 · nanoporézny grafit, pórový polomer < ≈0,35 µm pri 1 MPa; neutronika vs. materiálový limit -->
-<section class="slide bullets" data-section="2 · Predchádzajúce štúdie">
+<!-- Zdroj čísel: Z. He et al., J. Nucl. Mater. 625 (2026) 156535 (AGG5 = zrno 5 µm, AGG10 = zrno 10 µm; test v "high-pressure reactor", plyn pri teste článok neuvádza). -->
+<section class="slide content paper" data-section="2 · Predchádzajúce štúdie">
   <h2>Nový materiál bariéry</h2>
-  <ul>
-    <li>Text doplniť</li>
-  </ul>
+  <div class="body">
+    <div class="text">
+      <ul>
+        <li><b>Materiál:</b> ultrajemnozrnný grafit z umelého grafitového prášku (zrno 5&nbsp;µm) a smolového spojiva; medián pórov 0,55&nbsp;µm, požiadavka pre MSR je &lt;&nbsp;1&nbsp;µm</li>
+        <li><b>Test prieniku soli:</b> FLiNaK (nie FLiBe), 650&nbsp;°C, tlak <span style="white-space:nowrap">1–5&nbsp;atm</span>, výdrž 12&nbsp;h</li>
+        <li><b>Výsledok pri 5&nbsp;atm:</b> 0,36&nbsp;hm.&nbsp;% soli (limit &lt;&nbsp;0,5&nbsp;hm.&nbsp;%); grafit so zrnom 10&nbsp;µm: 2,45&nbsp;hm.&nbsp;%</li>
+      </ul>
+    </div>
+    <figure><img src="img/paper_ultrafine_graphite_p1.png" alt="Prvá strana článku: Ultrafine-grained graphite derived from filler of artificial graphite powder for application in molten salt reactor"><figcaption>Z. He et al., J. Nucl. Mater. 625 (2026) 156535. © Elsevier · <a href="https://doi.org/10.1016/j.jnucmat.2026.156535" target="_blank" rel="noopener">dostupné tu</a></figcaption></figure>
+  </div>
 </section>
 <!-- 3.1 · 0:50 · hustota soli 2,15 -> 3,12 g/cm³; porovnanie pri k = 1 -->
 <section class="slide figures" data-section="3 · Nové simulácie">
