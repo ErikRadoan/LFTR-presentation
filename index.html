@@ -137,6 +137,10 @@ body.overview .tag,body.overview #bar{display:none}
 .layers .be-g{transform:translateX(-28px)}
 .layers .grad{opacity:0;transition:opacity .6s}                /* gradient je navrchu zelenej vrstvy */
 .layers[data-st="1"] .grad{opacity:1}
+.layers .fl{opacity:0;transform:translateX(-40px);transition:opacity .4s,transform .8s cubic-bezier(.4,0,.2,1)}   /* F⁻ v soli: objavia sa a "priplávajú" k rozhraniu */
+.layers[data-st="1"] .fl{opacity:1;transform:none;transition-delay:.25s}
+.layers .fl circle{fill:#14171c;stroke:none} .layers .fl text{font-size:24px;fill:#fff}
+.layers .fl line{stroke:#14171c;stroke-width:3;stroke-linecap:round}
 .layers .gr-g{opacity:0;transform:scaleX(.2);transform-box:fill-box;transform-origin:center;transition:opacity .5s,transform .5s}
 .layers.st2 .salt-g,.layers.st2 .be-g{transform:none;transition-delay:.6s}
 .layers.st2 .gr-g{opacity:1;transform:none;transition-delay:1.4s}
@@ -260,7 +264,7 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
 </section>
 <!-- 1.3 · 0:45 · Dvojvrstvový moderátor — animovaný diagram s popiskami, 2 kroky (klik):
      0: palivová soľ FLiBe | Be₂C vedľa seba;
-     1: Be₂C dostane gradient sivá (pri soli) -> zelená (fluoridové anióny F⁻ vyťahujú Be z Be₂C);
+     1: Be₂C dostane gradient sivá (pri soli) -> zelená; v soli sa objavia F⁻ so šípkami k Be₂C (fluoridové anióny vyťahujú Be z Be₂C);
      2: farba späť, vrstvy sa rozídu a medzi ne sa vsunie tenký grafit.
      Polohy a farby: CSS .layers (premenné --c-salt, --c-gr, --c-be). Pomer šírok je ilustračný, nie mierka. -->
 <section class="slide layers" data-section="1 · Úvod" data-steps="2" data-st="0">
@@ -272,10 +276,20 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
           <stop offset="0" style="stop-color:var(--c-gr)"/>
           <stop offset="1" style="stop-color:var(--c-be)"/>
         </linearGradient>
+        <marker id="fArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14171c"/></marker>
       </defs>
       <g class="salt-g">
         <rect class="salt" x="62" y="20" width="420" height="520"/>
         <text x="272" y="280">Soľ FLiBe</text>
+        <!-- fluoridové anióny F⁻ v soli so šípkami k Be₂C (viditeľné len v kroku 1) -->
+        <g class="fl">
+          <g><circle cx="392" cy="80" r="22"/><text x="392" y="80">F<tspan dy="-9" font-size="16">−</tspan></text><line x1="422" y1="80" x2="462" y2="80" marker-end="url(#fArr)"/></g>
+          <g><circle cx="392" cy="160" r="22"/><text x="392" y="160">F<tspan dy="-9" font-size="16">−</tspan></text><line x1="422" y1="160" x2="462" y2="160" marker-end="url(#fArr)"/></g>
+          <g><circle cx="392" cy="240" r="22"/><text x="392" y="240">F<tspan dy="-9" font-size="16">−</tspan></text><line x1="422" y1="240" x2="462" y2="240" marker-end="url(#fArr)"/></g>
+          <g><circle cx="392" cy="320" r="22"/><text x="392" y="320">F<tspan dy="-9" font-size="16">−</tspan></text><line x1="422" y1="320" x2="462" y2="320" marker-end="url(#fArr)"/></g>
+          <g><circle cx="392" cy="400" r="22"/><text x="392" y="400">F<tspan dy="-9" font-size="16">−</tspan></text><line x1="422" y1="400" x2="462" y2="400" marker-end="url(#fArr)"/></g>
+          <g><circle cx="392" cy="480" r="22"/><text x="392" y="480">F<tspan dy="-9" font-size="16">−</tspan></text><line x1="422" y1="480" x2="462" y2="480" marker-end="url(#fArr)"/></g>
+        </g>
       </g>
       <g class="be-g">
         <rect class="be" x="538" y="20" width="504" height="520"/>
