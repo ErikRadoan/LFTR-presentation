@@ -62,6 +62,8 @@ figure:not(:has(img)):before{content:"[ obrázok ]";flex:1;display:flex;align-it
 .figures.one .grid{grid-template-columns:1fr}
 .figures.one img{object-position:center top}
 .figures.one figcaption{text-align:center}
+.figures.two img{object-position:center top}
+.figures.two figcaption{text-align:center}
 .equation .eq{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
 .equation .formula{font-family:var(--serif);font-style:italic;font-size:56px}
 .equation .where{font-size:22px;color:var(--muted);text-align:center}
@@ -245,21 +247,19 @@ body.overview .tag,body.overview #bar{display:none}
   </div>
 </section>
 <!-- 2.1 · 0:55 · bez absolútnych čísel (stará hustota soli); 93 % tepelných štiepení v vonkajších 6 cm; radial_5.csv -->
-<section class="slide figures" data-section="2 · Predchádzajúce štúdie">
+<section class="slide figures two" data-section="2 · Predchádzajúce štúdie">
   <h2>Prvé geometrie</h2>
   <div class="grid">
-    <figure><img src="" alt="" hidden><figcaption>Grafitové jadro 35 cm</figcaption></figure>
-    <figure><img src="" alt="" hidden><figcaption>Be₂C jadro</figcaption></figure>
-    <figure><img src="" alt="" hidden><figcaption>Zmiešané jadro (10 cm grafit + Be₂C)</figcaption></figure>
-    <figure><img src="" alt="" hidden><figcaption>Radiálny profil štiepení (35 cm jadro)</figcaption></figure>
+    <figure><img src="img/flux_graphite_only.png" alt="Rozloženie toku v čisto grafitovej geometrii"><figcaption>Rozloženie toku — iba grafit</figcaption></figure>
+    <figure><img src="img/flux_graphite_be.png" alt="Rozloženie toku v zmiešanej geometrii grafit + Be₂C"><figcaption>Rozloženie toku — zmiešaná geometria grafit + Be₂C</figcaption></figure>
   </div>
 </section>
-<!-- 2.2 · 0:35 -->
-<section class="slide content" data-section="2 · Predchádzajúce štúdie">
+<!-- 2.2 · 0:35 · pôvodný text-placeholder bol odstránený: slide má teraz dva obrázky (hex-kanálová geometria) -->
+<section class="slide figures two" data-section="2 · Predchádzajúce štúdie">
   <h2>Kanálová mriežka</h2>
-  <div class="body">
-    <div class="text"><p>Text doplniť.</p></div>
-    <figure><img src="" alt="" hidden><figcaption>Pôvodná hex-kanálová geometria (rovnaký farebný kód ako ostatné geometrie)</figcaption></figure>
+  <div class="grid">
+    <figure><img src="img/flux_hex_graphite_only.png" alt="Rozloženie toku v hex-kanálovej geometrii, iba grafit"><figcaption>Hex-kanálová geometria — iba grafit</figcaption></figure>
+    <figure><img src="img/flux_hex_graphite_be.png" alt="Rozloženie toku v hex-kanálovej geometrii, grafit + Be₂C"><figcaption>Hex-kanálová geometria — grafit + Be₂C</figcaption></figure>
   </div>
 </section>
 <!-- 2.3 · 0:40 · nanoporézny grafit, pórový polomer < ≈0,35 µm pri 1 MPa; neutronika vs. materiálový limit -->
