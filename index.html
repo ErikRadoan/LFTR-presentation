@@ -42,6 +42,7 @@ p+p{margin-top:16px}
 ul{padding-left:30px} li+li{margin-top:12px}
 b,strong{font-weight:600} em{color:var(--muted)}
 figcaption{font-size:19px;color:var(--muted);margin-top:8px}
+figcaption small{display:block;font-size:16px;margin-top:4px}
 .body{flex:1;min-height:0;display:flex;gap:48px}
 .body>*{min-width:0}
 /* ===== Figúra / placeholder ===== */
@@ -153,6 +154,16 @@ body.overview .tag,body.overview #bar{display:none}
 .figures.two figure img{flex:none;height:auto;max-height:470px}
 .figures.two figcaption small{display:block;font-size:16px;margin-top:4px}
 .figures .note{font-size:17px;color:var(--muted);margin-top:14px}
+
+
+/* ===== Dva obrázky na slide (.figures.two): na začiatku je prvý veľký, po kliknutí sa zmenší a druhý zväčší (flex-grow animácia) ===== */
+.figures.two .grid{display:flex;gap:36px;align-items:flex-start}
+.figures.two figure{flex:1 1 0;min-width:0;transition:flex-grow .8s cubic-bezier(.4,0,.2,1),opacity .6s}
+.figures.two[data-st="0"] figure:nth-child(1),.figures.two[data-st="1"] figure:nth-child(2){flex-grow:2.1;opacity:1}
+.figures.two[data-st="0"] figure:nth-child(2),.figures.two[data-st="1"] figure:nth-child(1){flex-grow:1;opacity:.55}
+.figures.two:not([data-st]) figure{flex-grow:1}                      /* bez krokov (tlač/prehľad) sú rovnako veľké */
+body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
+@media print{.figures.two figure{flex-grow:1!important;opacity:1!important}}
 
 /* ===== Tlač: 1 slide = 1 strana ===== */
 @page{size:1280px 720px;margin:0}
@@ -288,7 +299,7 @@ body.overview .tag,body.overview #bar{display:none}
   <h2>Prestavba modelu</h2>
   <div class="grid">
     <figure><img src="" alt="" hidden><figcaption>Jednotková bunka (kanál v nekonečnej mriežke)</figcaption></figure>
-    <figure><img src="" alt="" hidden><figcaption>Kritické UF₄: 2,5 % → 0,15 mol %</figcaption></figure>
+    <figure><img src="img/uf4_praca_vs_nove.png" alt="Obsah UF₄: práca vs. nové modely"><figcaption>Obsah UF₄ v soli: pôvodná práca vs. nové modely.<small>Práca = zaťaženie palivom (k ≈ 1,25); nové modely = kritické (k = 1). Nekonečná mriežka nemá úniky, konečná áno.</small></figcaption></figure>
   </div>
 </section>
 <!-- 3.2 · 0:55 -->
@@ -324,7 +335,7 @@ body.overview .tag,body.overview #bar{display:none}
   <h2>Výsledok, jeho limity a využitie</h2>
   <div class="body">
     <div class="text"><p>Text doplniť.</p></div>
-    <figure><img src="" alt="" hidden><figcaption>Návrh: R = 12,5 cm, 91 kanálov, reflektor 20 cm</figcaption></figure>
+    <figure><img src="img/navrhy_vykon.png" alt="Návrhové možnosti: tepelný výkon"><figcaption>Reflektor 20 cm, grafit 0,5 cm, w = 2 cm. V stĺpcoch: ukazovateľ množenia.<small>Výkon pri predpokladaných 100 MW/m³ — len na porovnanie, všetky hodnoty MW sa škálujú lineárne s touto hodnotou.</small></figcaption></figure>
   </div>
 </section>
 <!-- 4 · 0:10 -->
@@ -409,6 +420,7 @@ function fit() {
 addEventListener('resize', fit);
 
 /* ===== Kroky vnútri slidu (data-steps="N"): klik/šípka najprv posúva kroky, až potom ide na ďalší slide ===== */
+document.querySelectorAll('.figures.two').forEach(s => { if (!s.dataset.steps) { s.dataset.steps = 1; s.dataset.st = 0; } });  /* automatické kroky pre slidy s dvoma obrázkami */
 let step = 0;
 const stepsOf = s => +s.dataset.steps || 0;
 function applyStep(s, n) {                       // nastaví kumulatívne classy st1..stN + presný krok data-st
