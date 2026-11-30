@@ -27,21 +27,21 @@
 html,body{height:100%;background:#000;overflow:hidden;font-family:var(--font)}
 /* ===== Pódium: pevných 1280×720, škálované JS-om ===== */
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);color:var(--ink);overflow:hidden}
-.slide{position:absolute;inset:0;padding:72px 88px 64px;display:none;flex-direction:column}
+.slide{position:absolute;inset:0;padding:30px 88px 56px;display:none;flex-direction:column}
 .slide.active{display:flex}
 /* Hlavička a pätička (pridávané JS-om z data-section a poradia) */
-.tag{position:absolute;left:88px;top:28px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tag{display:none;position:absolute;left:88px;top:28px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .counter{position:absolute;right:88px;bottom:24px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
 .foot{position:absolute;left:88px;bottom:24px;font-size:15px;color:var(--muted)}
 #bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .2s}
 /* ===== Typografia ===== */
 h1{font-family:var(--serif);font-weight:600;font-size:54px;line-height:1.15}
-h2{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.2;padding-bottom:14px;margin:18px 0 26px;border-bottom:1px solid var(--rule)}
-p,li{font-size:26px;line-height:1.45}
+h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.2;padding-bottom:12px;margin:0 0 22px;border-bottom:1px solid var(--rule)}  /* názov slidu = hlavička hore (nahradil názov sekcie) */
+p,li{font-size:28px;line-height:1.45}
 p+p{margin-top:16px}
 ul{padding-left:30px} li+li{margin-top:12px}
 b,strong{font-weight:600} em{color:var(--muted)}
-figcaption{font-size:17px;color:var(--muted);margin-top:8px}
+figcaption{font-size:19px;color:var(--muted);margin-top:8px}
 .body{flex:1;min-height:0;display:flex;gap:48px}
 .body>*{min-width:0}
 /* ===== Figúra / placeholder ===== */
@@ -67,7 +67,7 @@ figure:not(:has(img)):before{content:"[ obrázok ]";flex:1;display:flex;align-it
 .equation .eq{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
 .equation .formula{font-family:var(--serif);font-style:italic;font-size:56px}
 .equation .where{font-size:22px;color:var(--muted);text-align:center}
-table{border-collapse:collapse;width:100%;font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:24px}
 th,td{text-align:left;padding:8px 14px;border-bottom:1px solid var(--rule)} th{color:var(--muted);font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.06em}
 .table .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .sources li{font-size:20px;line-height:1.4}
@@ -86,29 +86,29 @@ body.overview .tag,body.overview #bar{display:none}
 .budget .nfill{fill:var(--accent)} .budget .nring{fill:none;stroke:var(--accent);stroke-width:3}
 .budget .nlab{fill:var(--bg);font-family:var(--serif);font-style:italic;font-size:40px;text-anchor:middle;dominant-baseline:central}
 /* polohy (user units viewBox 1104×400): krok 0 -> tri neutróny, 1 -> A zmizne, 2 -> B zmizne, 3+ -> C sa posunie doľava pre text */
-.budget .A{transform:translate(362px,170px)} .budget .B{transform:translate(552px,170px)} .budget .C{transform:translate(742px,170px)}
-.budget.st1 .B{transform:translate(462px,170px)} .budget.st1 .C{transform:translate(642px,170px)}
-.budget.st2 .B{transform:translate(552px,170px)} .budget.st2 .C{transform:translate(552px,170px)}
-.budget.st3 .C{transform:translate(220px,170px)}
+.budget .A{transform:translate(362px,215px)} .budget .B{transform:translate(552px,215px)} .budget .C{transform:translate(742px,215px)}
+.budget.st1 .B{transform:translate(462px,215px)} .budget.st1 .C{transform:translate(642px,215px)}
+.budget.st2 .B{transform:translate(552px,215px)} .budget.st2 .C{transform:translate(552px,215px)}
+.budget.st3 .C{transform:translate(220px,215px)}
 .budget.st1 .A .shape{opacity:0;transform:scale(.4)}
 .budget.st2 .B .shape{opacity:0;transform:scale(.4)}
-.budget.st1 .B{transform:translate(462px,170px)} .budget.st2 .B{transform:translate(552px,170px)}
+.budget.st1 .B{transform:translate(462px,215px)} .budget.st2 .B{transform:translate(552px,215px)}
 .budget .loss{opacity:0;transform:translateX(-24px);transition:opacity .6s .25s, transform .6s .25s;font-size:32px;fill:var(--ink)}
 .budget .lline{stroke:var(--rule);stroke-width:2;opacity:0;transition:opacity .6s .25s}
 .budget.st3 .lline{opacity:1}
 .budget.st3 .l1,.budget.st4 .l2,.budget.st5 .l3{opacity:1;transform:none}
 .budget.st4 .l1,.budget.st5 .l1,.budget.st5 .l2{opacity:1;transform:none}
 /* popisok pod neutrónmi: presne jeden z c0..c3 je viditeľný podľa kroku */
-.budget .caps{height:92px;position:relative;text-align:center}
-.budget .cap{position:absolute;inset:0;opacity:0;transition:opacity .5s;font-size:28px;line-height:1.35}
+.budget .caps{height:100px;position:relative;text-align:center}
+.budget .cap{position:absolute;inset:0;opacity:0;transition:opacity .5s;font-size:30px;line-height:1.35}
 .budget .cap small{display:block;font-size:22px;color:var(--muted);margin-top:6px}
 .budget[data-st="0"] .c0,.budget[data-st="1"] .c1,.budget[data-st="2"] .c2,
 .budget[data-st="3"] .c3,.budget[data-st="4"] .c3,.budget[data-st="5"] .c3{opacity:1}
 
 
 /* ===== SMR slide: obrázok cez celú obrazovku -> zmenší sa na .figph ===== */
-.smr .text{flex:0 0 38%;opacity:0;transform:translateY(10px);transition:opacity .6s .5s, transform .6s .5s}
-.smr .text li{font-size:25px}
+.smr .text{flex:0 0 34%;opacity:0;transform:translateY(10px);transition:opacity .6s .5s, transform .6s .5s}
+.smr .text li{font-size:27px}
 .smr h2,.smr .tag,.smr .counter{transition:opacity .4s .3s}
 .smr:not(.st1) h2,.smr:not(.st1) .tag,.smr:not(.st1) .counter{opacity:0}
 .smr .figcol{flex:1;align-self:center;display:flex;flex-direction:column}
@@ -144,14 +144,14 @@ body.overview .tag,body.overview #bar{display:none}
 /* ===== Krokový slide s grafmi (.plots): grafy naložené na seba, jeden viditeľný podľa kroku data-st ===== */
 .plots .stagebox{flex:1;min-height:0;position:relative}
 .plots figure{position:absolute;inset:0;align-items:center;opacity:0;transition:opacity .5s;pointer-events:none}
-.plots figure img{flex:none;width:auto;height:370px;max-width:100%;object-position:center}
-.plots figcaption{text-align:center;max-width:980px;font-size:21px;line-height:1.35;margin-top:10px;color:var(--ink)}
-.plots figcaption small{display:block;font-size:16px;color:var(--muted);margin-top:4px}
+.plots figure img{flex:none;width:auto;height:455px;max-width:100%;object-position:center}
+.plots figcaption{text-align:center;max-width:1000px;font-size:23px;line-height:1.35;margin-top:10px;color:var(--ink)}
+.plots figcaption small{display:block;font-size:17px;color:var(--muted);margin-top:4px}
 .plots[data-st="0"] .p0,.plots[data-st="1"] .p1,.plots[data-st="2"] .p2{opacity:1}
 /* popisky pod grafmi v mriežke (figures two): nižšie, vedľa obrázka, nie na dne slidu */
 .figures.two .grid{align-items:start;grid-auto-rows:min-content}
-.figures.two figure img{flex:none;height:auto;max-height:340px}
-.figures.two figcaption small{display:block;font-size:15px;margin-top:4px}
+.figures.two figure img{flex:none;height:auto;max-height:470px}
+.figures.two figcaption small{display:block;font-size:16px;margin-top:4px}
 .figures .note{font-size:17px;color:var(--muted);margin-top:14px}
 
 /* ===== Tlač: 1 slide = 1 strana ===== */
@@ -185,7 +185,7 @@ body.overview .tag,body.overview #bar{display:none}
 <section class="slide budget" data-section="1 · Úvod" data-steps="5" data-st="0">
   <h2>Neutrónový rozpočet</h2>
   <div class="stagebox">
-    <svg viewBox="0 0 1104 400" aria-label="Neutrónový rozpočet">
+    <svg viewBox="0 0 1104 470" aria-label="Neutrónový rozpočet">
       <!-- neutrón A: plný -->
       <g class="pos A"><g class="shape"><circle r="62" class="nfill"/><text class="nlab">n</text></g></g>
       <!-- neutrón B: plný -->
@@ -193,7 +193,7 @@ body.overview .tag,body.overview #bar{display:none}
       <!-- neutrón C: 0,3 = okraj + výsek 108° (30 % kruhu) od hora v smere hodín -->
       <g class="pos C"><g class="shape"><circle r="62" class="nring"/><path class="nfill" d="M0,0 L0,-62 A62,62 0 0 1 58.96,19.16 Z"/></g></g>
       <!-- text strát vedľa C (krok 3, 4, 5) -->
-      <g transform="translate(360,170)">
+      <g transform="translate(360,215)">
         <line class="lline" x1="-20" y1="-70" x2="-20" y2="70"/>
         <text class="loss l1" x="0" y="-52" dominant-baseline="central">Parazitná absorpcia v neutrónových jedoch</text>
         <text class="loss l2" x="0" y="0" dominant-baseline="central">Únik neutrónov</text>
@@ -237,7 +237,7 @@ body.overview .tag,body.overview #bar{display:none}
 <section class="slide layers" data-section="1 · Úvod" data-steps="2" data-st="0">
   <h2>Myšlienka práce: dvojvrstvový moderátor</h2>
   <div class="stagebox">
-    <svg viewBox="0 0 1104 420" aria-label="Palivová soľ FLiBe, grafit a Be₂C">
+    <svg viewBox="0 0 1104 560" aria-label="Palivová soľ FLiBe, grafit a Be₂C">
       <defs>
         <linearGradient id="beGrad" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" style="stop-color:var(--c-gr)"/>
@@ -245,17 +245,17 @@ body.overview .tag,body.overview #bar{display:none}
         </linearGradient>
       </defs>
       <g class="salt-g">
-        <rect class="salt" x="62" y="20" width="420" height="380"/>
-        <text x="272" y="210">Soľ FLiBe</text>
+        <rect class="salt" x="62" y="20" width="420" height="520"/>
+        <text x="272" y="280">Soľ FLiBe</text>
       </g>
       <g class="be-g">
-        <rect class="be" x="538" y="20" width="504" height="380"/>
-        <rect class="grad" x="538" y="20" width="504" height="380" fill="url(#beGrad)"/>
-        <text x="790" y="210">Be₂C</text>
+        <rect class="be" x="538" y="20" width="504" height="520"/>
+        <rect class="grad" x="538" y="20" width="504" height="520" fill="url(#beGrad)"/>
+        <text x="790" y="280">Be₂C</text>
       </g>
       <g class="gr-g">
-        <rect class="gr" x="482" y="20" width="56" height="380"/>
-        <text x="510" y="210" transform="rotate(-90 510 210)">Grafit</text>
+        <rect class="gr" x="482" y="20" width="56" height="520"/>
+        <text x="510" y="280" transform="rotate(-90 510 280)">Grafit</text>
       </g>
     </svg>
   </div>
@@ -394,7 +394,7 @@ let cur = 0;
 /* Pätička: sekcia (hore vľavo), číslo slidu (dole vpravo). Titulný a záverečný slide ich nemajú. */
 slides.forEach((s, i) => {
   const sec = s.dataset.section;
-  if (sec) s.insertAdjacentHTML('beforeend', `<div class="tag">${sec}</div>`);
+  /* názov sekcie sa už nezobrazuje (data-section je len poznámka v súbore) */
   if (!s.classList.contains('title')) s.insertAdjacentHTML('beforeend', `<div class="counter">${i + 1} / ${N}</div>`);
   /* skryté <img src=""> sa neukazujú -> platí placeholder; ak má img src, hidden sa odstráni */
   s.querySelectorAll('img[hidden]').forEach(im => { if (im.getAttribute('src')) im.hidden = false; else im.remove(); });
