@@ -111,11 +111,23 @@ body.overview .tag,body.overview #bar{display:none}
 .smr:not(.st1) h2,.smr:not(.st1) .tag,.smr:not(.st1) .counter{opacity:0}
 .smr .figcol{flex:1;align-self:center;display:flex;flex-direction:column}
 .smr .figph{width:100%;aspect-ratio:16/9}
+.smr figcaption a{color:inherit;text-decoration:underline}
 .smr figcaption{opacity:0;transition:opacity .5s .7s}
 .smr.st1 .text,.smr.st1 figcaption{opacity:1;transform:none}
 .smr .hero{position:absolute;z-index:5;left:0;top:0;width:1280px;height:720px;object-fit:cover;
   outline:1px solid transparent;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1),width .9s cubic-bezier(.4,0,.2,1),height .9s cubic-bezier(.4,0,.2,1),outline-color .9s}
 .smr.st1 .hero{left:var(--tx,0);top:var(--ty,0);width:var(--tw,1280px);height:var(--th,720px);outline-color:var(--rule)}
+
+
+/* ===== Slide 5: vrstvy (soľ | grafit | Be₂C) ===== */
+.layers{--c-salt:#d9a441;--c-gr:#6f7885;--c-be:#7fc79a}
+.layers .stagebox{flex:1;min-height:0}
+.layers svg{width:100%;height:100%}
+.layers rect{stroke:var(--bg);stroke-width:3}
+.layers .salt{fill:var(--c-salt)} .layers .gr{fill:var(--c-gr)} .layers .be{fill:var(--c-be)}
+.layers .gr{width:560px;transition:width .9s cubic-bezier(.4,0,.2,1)}                 /* hrubý grafit sa zúži */
+.layers .be{transform:translateX(640px);transition:transform .9s cubic-bezier(.4,0,.2,1) .55s}  /* Be₂C vsunutý sprava (mimo zábery na začiatku) */
+.layers.st1 .gr{width:56px} .layers.st1 .be{transform:none}
 
 /* ===== Tlač: 1 slide = 1 strana ===== */
 @page{size:1280px 720px;margin:0}
@@ -137,16 +149,16 @@ body.overview .tag,body.overview #bar{display:none}
 </section>
 
 <!-- 1.1 · 0:55 · tabuľka η pri 0,0253 eV (U-233 ≈ 2,29; U-235 ≈ 2,07; Pu-239 ≈ 2,11 — overiť), neutrónový rozpočet 2,29 − 2 = 0,29. Overiť verziu ENDF v titulku obrázka. -->
-<section class="slide figures one" data-section="1 · Intro">
-  <h2>The thorium cycle</h2>
+<section class="slide figures one" data-section="1 · Úvod">
+  <h2>Tóriový cyklus</h2>
   <div class="grid">
     <figure><img src="img/eta_thermal_comparison.png" alt=""><figcaption>Obr. 1 — Počet nových neutrónov na jednu absorpciu η v tepelnej oblasti: <sup>233</sup>U, <sup>235</sup>U, <sup>239</sup>Pu (ENDF/B-VIII.0, vlastná produkcia)</figcaption></figure>
   </div>
 </section>
 <!-- 1.1b · NEUTRÓNOVÝ ROZPOČET — animovaný slide, 5 krokov (klik): 1 zmizne neutrón #1, 2 zmizne neutrón #2, 3–5 sa ukážu straty.
      Polohy/animácie: CSS vyššie (.budget). Kroky: data-steps="5". -->
-<section class="slide budget" data-section="1 · Intro" data-steps="5" data-st="0">
-  <h2>The neutron budget</h2>
+<section class="slide budget" data-section="1 · Úvod" data-steps="5" data-st="0">
+  <h2>Neutrónový rozpočet</h2>
   <div class="stagebox">
     <svg viewBox="0 0 1104 400" aria-label="Neutrónový rozpočet">
       <!-- neutrón A: plný -->
@@ -158,51 +170,56 @@ body.overview .tag,body.overview #bar{display:none}
       <!-- text strát vedľa C (krok 3, 4, 5) -->
       <g transform="translate(360,170)">
         <line class="lline" x1="-20" y1="-70" x2="-20" y2="70"/>
-        <text class="loss l1" x="0" y="-52" dominant-baseline="central">Parasitic absorption of poisons</text>
-        <text class="loss l2" x="0" y="0" dominant-baseline="central">Leakage</text>
-        <text class="loss l3" x="0" y="52" dominant-baseline="central">Protactinium absorption</text>
+        <text class="loss l1" x="0" y="-52" dominant-baseline="central">Parazitná absorpcia v neutrónových jedoch</text>
+        <text class="loss l2" x="0" y="0" dominant-baseline="central">Únik neutrónov</text>
+        <text class="loss l3" x="0" y="52" dominant-baseline="central">Absorpcia v protaktíniu</text>
       </g>
     </svg>
   </div>
   <div class="caps">
-    <div class="cap c0"><b>η ≈ 2.3</b> neutrons per absorption<small>2.29 for ²³³U in a thermal spectrum</small></div>
-    <div class="cap c1"><b>1.3</b> left<small>1 neutron keeps the chain reaction going</small></div>
-    <div class="cap c2"><b>0.3</b> left<small>1 neutron breeds new fuel (²³²Th → ²³³U)</small></div>
-    <div class="cap c3"><b>0.3</b> neutrons available for all losses</div>
+    <div class="cap c0"><b>η ≈ 2,3</b> neutrónu na jednu absorpciu<small>2,29 pre ²³³U v tepelnom spektre</small></div>
+    <div class="cap c1"><b>Zostáva 1,3</b><small>1 neutrón udržiava reťazovú reakciu</small></div>
+    <div class="cap c2"><b>Zostáva 0,3</b><small>1 neutrón vyrába nové palivo (²³²Th → ²³³U)</small></div>
+    <div class="cap c3"><b>0,3 neutrónu</b> je k dispozícii na všetky straty</div>
   </div>
 </section>
 
 <!-- 1.2 · 0:30 · SMR — animovaný slide (1 krok): na začiatku obrázok cez celú obrazovku, po kliknutí sa zmenší na miesto (.figph) a objavia sa body.
      Mechanika: <img class="hero"> je absolútne pozicionovaný; pozíciu cieľa (.figph) zmeria JS (measureFly) do CSS premenných --tx/--ty/--tw/--th.
      Zdroje čísel: IAEA — SMR do 300 MWe na jednotku; tepelný výkon a rozmery zóny nie sú formálne definované (odhad / typické hodnoty, viď body). -->
-<section class="slide smr" data-section="1 · Intro" data-steps="1" data-st="0">
-  <h2>Small modular reactors</h2>
+<section class="slide smr" data-section="1 · Úvod" data-steps="1" data-st="0">
+  <h2>Malé modulárne reaktory</h2>
   <div class="body">
     <div class="text">
       <ul>
-        <li><b>Electrical output:</b> up to 300 MWe per unit (IAEA)</li>
-        <li><b>Thermal power:</b> no formal limit; ≈ 700–900 MWth implied by 300 MWe at 33–43 % efficiency</li>
-        <li><b>Active zone:</b> no formal limit; typical water-cooled SMR cores ≈ 2–3.6 m tall, ≈ 5–10 m³</li>
+        <li><b>Elektrický výkon:</b> do 300 MWe na jednotku (IAEA)</li>
+        <li><b>Tepelný výkon:</b> formálny limit neexistuje; ≈ 700–900 MWth pri 300 MWe a účinnosti 33–43 %</li>
+        <li><b>Aktívna zóna:</b> formálny limit neexistuje; typické vodou chladené SMR majú zónu vysokú ≈ 2–3,6 m, objem ≈ 5–10 m³</li>
       </ul>
     </div>
     <div class="figcol">
       <div class="figph"></div>
-      <figcaption>Obr. 2 — Konvenčný reaktor, SMR a mikroreaktor (zdroj obrázka doplniť)</figcaption>
+      <figcaption>Obr. 2 — Konvenčný reaktor, SMR a mikroreaktor. © IAEA<sup><a href="https://www.iaea.org/newscenter/news/what-are-small-modular-reactors-smrs" target="_blank" rel="noopener">dostupné tu</a></sup></figcaption>
     </div>
   </div>
   <img class="hero" src="img/smr-sizes.png" alt="Porovnanie konvenčného reaktora, SMR a mikroreaktora">
 </section>
-<!-- 1.3 · 0:45 · ľahké jadrá, Be₂C vs. grafit, FLiBe napáda Be₂C -> grafitová bariéra; koľko cm? -->
-<section class="slide content flip" data-section="1 · Intro">
-  <h2>The idea of the thesis: a two-layer moderator</h2>
-  <div class="body">
-    <div class="text"><p>Text doplniť.</p></div>
-    <figure><img src="" alt="" hidden><figcaption>Schéma vrstiev: palivová soľ | grafit | Be₂C</figcaption></figure>
+<!-- 1.3 · 0:45 · Dvojvrstvový moderátor — animovaný diagram bez textu, 1 krok (klik):
+     0: palivová soľ | hrubý grafit;  1: grafit sa zúži na tenkú vrstvu a sprava vsunie Be₂C.
+     Polohy a farby: CSS .layers (premenné --c-salt, --c-gr, --c-be). Pomer šírok je ilustračný, nie mierka. -->
+<section class="slide layers" data-section="1 · Úvod" data-steps="1" data-st="0">
+  <h2>Myšlienka práce: dvojvrstvový moderátor</h2>
+  <div class="stagebox">
+    <svg viewBox="0 0 1104 420" aria-label="Palivová soľ, grafit a Be₂C">
+      <rect class="be" x="538" y="20" width="504" height="380"/>
+      <rect class="salt" x="62" y="20" width="420" height="380"/>
+      <rect class="gr" x="482" y="20" height="380"/>
+    </svg>
   </div>
 </section>
 <!-- 2.1 · 0:55 · bez absolútnych čísel (stará hustota soli); 93 % tepelných štiepení v vonkajších 6 cm; radial_5.csv -->
-<section class="slide figures" data-section="2 · Previous studies">
-  <h2>The first geometries</h2>
+<section class="slide figures" data-section="2 · Predchádzajúce štúdie">
+  <h2>Prvé geometrie</h2>
   <div class="grid">
     <figure><img src="" alt="" hidden><figcaption>Grafitové jadro 35 cm</figcaption></figure>
     <figure><img src="" alt="" hidden><figcaption>Be₂C jadro</figcaption></figure>
@@ -211,56 +228,56 @@ body.overview .tag,body.overview #bar{display:none}
   </div>
 </section>
 <!-- 2.2 · 0:35 -->
-<section class="slide content" data-section="2 · Previous studies">
-  <h2>The channel lattice</h2>
+<section class="slide content" data-section="2 · Predchádzajúce štúdie">
+  <h2>Kanálová mriežka</h2>
   <div class="body">
     <div class="text"><p>Text doplniť.</p></div>
     <figure><img src="" alt="" hidden><figcaption>Pôvodná hex-kanálová geometria (rovnaký farebný kód ako ostatné geometrie)</figcaption></figure>
   </div>
 </section>
 <!-- 2.3 · 0:40 · nanoporézny grafit, pórový polomer < ≈0,35 µm pri 1 MPa; neutronika vs. materiálový limit -->
-<section class="slide bullets" data-section="2 · Previous studies">
-  <h2>A new barrier material</h2>
+<section class="slide bullets" data-section="2 · Predchádzajúce štúdie">
+  <h2>Nový materiál bariéry</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
 <!-- 3.1 · 0:50 · hustota soli 2,15 -> 3,12 g/cm³; porovnanie pri k = 1 -->
-<section class="slide figures" data-section="3 · New simulations">
-  <h2>Rebuilding the model</h2>
+<section class="slide figures" data-section="3 · Nové simulácie">
+  <h2>Prestavba modelu</h2>
   <div class="grid">
     <figure><img src="" alt="" hidden><figcaption>Jednotková bunka (kanál v nekonečnej mriežke)</figcaption></figure>
     <figure><img src="" alt="" hidden><figcaption>Kritické UF₄: 2,5 % → 0,15 mol %</figcaption></figure>
   </div>
 </section>
 <!-- 3.2 · 0:55 -->
-<section class="slide figures three" data-section="3 · New simulations">
-  <h2>How thin can the graphite be?</h2>
+<section class="slide figures three" data-section="3 · Nové simulácie">
+  <h2>Aká tenká môže byť grafitová vrstva?</h2>
   <div class="grid">
-    <figure><img src="" alt="" hidden><figcaption>Breeding vs. hrúbka grafitu</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Ukazovateľ množenia vs. hrúbka grafitu</figcaption></figure>
     <figure><img src="" alt="" hidden><figcaption>Hustota výkonu vs. hrúbka grafitu</figcaption></figure>
     <figure><img src="" alt="" hidden><figcaption>U-233 na MW vs. hrúbka grafitu</figcaption></figure>
   </div>
 </section>
 <!-- 3.3 · 0:55 -->
-<section class="slide figures" data-section="3 · New simulations">
-  <h2>How thick should the Be₂C and the channel be?</h2>
+<section class="slide figures" data-section="3 · Nové simulácie">
+  <h2>Aká hrubá má byť Be₂C stena a aký veľký kanál?</h2>
   <div class="grid">
-    <figure><img src="" alt="" hidden><figcaption>Breeding vs. hrúbka Be₂C steny (čiara na polomer kanála)</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Ukazovateľ množenia vs. hrúbka Be₂C steny (čiara na polomer kanála)</figcaption></figure>
     <figure><img src="" alt="" hidden><figcaption>Kritické UF₄ vs. hrúbka Be₂C steny</figcaption></figure>
   </div>
 </section>
 <!-- 3.4 · 1:10 -->
-<section class="slide figures" data-section="3 · New simulations">
-  <h2>The full lattice</h2>
+<section class="slide figures" data-section="3 · Nové simulácie">
+  <h2>Celá mriežka</h2>
   <div class="grid">
     <figure><img src="" alt="" hidden><figcaption>Stará vs. nová mriežka</figcaption></figure>
-    <figure><img src="" alt="" hidden><figcaption>Breeding vs. počet kanálov</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Ukazovateľ množenia vs. počet kanálov</figcaption></figure>
   </div>
 </section>
 <!-- 3.5 · 0:55 · ≈ 493 MWth, 246 kg U-233, breeding 1,009 pri ASSUMED 100 MW/m³ -->
-<section class="slide content" data-section="3 · New simulations">
-  <h2>The result, its limits, where it could be used</h2>
+<section class="slide content" data-section="3 · Nové simulácie">
+  <h2>Výsledok, jeho limity a využitie</h2>
   <div class="body">
     <div class="text"><p>Text doplniť.</p></div>
     <figure><img src="" alt="" hidden><figcaption>Návrh: R = 12,5 cm, 91 kanálov, reflektor 20 cm</figcaption></figure>
@@ -274,47 +291,47 @@ body.overview .tag,body.overview #bar{display:none}
 
 <!-- ═════════ BACKUP (Q&A, 5 min) ═════════ -->
 <section class="slide divider" data-section="">
-  <div class="num">Backup</div>
-  <h1>Backup slides</h1>
+  <div class="num">Záloha</div>
+  <h1>Zálohové slajdy</h1>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>What k = 1 means; why Monte Carlo is trusted</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Čo znamená k = 1 a prečo veríme Monte Carlu</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>Why the salt density was wrong</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Prečo bola hustota soli nesprávna</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>Be₂C density: crystal vs. sintered</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Hustota Be₂C: kryštál vs. spekaný materiál</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>The 100 MW/m³ placeholder</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Predpokladaných 100 MW/m³</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>Breeding-proxy caveats</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Obmedzenia ukazovateľa množenia (breeding proxy)</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>Why graphite as the barrier; Be toxicity; FLiBe/Be₂C chemistry</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Prečo grafit ako bariéra; toxicita Be; chémia FLiBe/Be₂C</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
 </section>
-<section class="slide bullets" data-section="Backup">
-  <h2>Interpolation matrix / LHS from the old study</h2>
+<section class="slide bullets" data-section="Záloha">
+  <h2>Interpolačná matica / LHS zo staršej štúdie</h2>
   <ul>
     <li>Text doplniť</li>
   </ul>
