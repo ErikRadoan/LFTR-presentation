@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Názov prezentácie</title>
+<title>Výhody kombinovaného moderátora grafit–BeC pre kompaktný tóriový reaktor LFTR</title>
 <!--
  PREZENTAČNÝ ZÁKLAD (static, bez knižníc) — pre GitHub Pages: dať index.html + priečinok img/ vedľa seba.
  NÁVOD PRE EDITOROV (človek / agent):
@@ -50,7 +50,7 @@ figure img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:lef
 figure:not(:has(img)):before{content:"[ obrázok ]";flex:1;display:flex;align-items:center;justify-content:center;border:1px dashed var(--rule);color:var(--muted);font-size:20px;min-height:200px}
 /* ===== Layouty ===== */
 .title{justify-content:center}
-.title h1{max-width:1000px} .title .meta{margin-top:40px;color:var(--muted);font-size:24px;line-height:1.5}
+.title h1{max-width:1100px;font-size:50px} .title .meta{margin-top:40px;color:var(--muted);font-size:24px;line-height:1.5}
 .title hr{width:96px;border:0;border-top:3px solid var(--accent);margin:32px 0 0}
 .divider{justify-content:center}
 .divider .num{font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
@@ -60,6 +60,8 @@ figure:not(:has(img)):before{content:"[ obrázok ]";flex:1;display:flex;align-it
 .figures .grid{flex:1;min-height:0;display:grid;gap:28px 36px;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
 .figures.three .grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
 .figures.one .grid{grid-template-columns:1fr}
+.figures.one img{object-position:center top}
+.figures.one figcaption{text-align:center}
 .equation .eq{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
 .equation .formula{font-family:var(--serif);font-style:italic;font-size:56px}
 .equation .where{font-size:22px;color:var(--muted);text-align:center}
@@ -85,96 +87,153 @@ body.overview .tag,body.overview #bar{display:none}
 <body>
 <div id="stage">
 
-<!-- ═════════ 1 · TITULNÝ SLIDE ═════════ -->
+<!-- TITULNÝ SLIDE. Škola je zámerne vynechaná (práca vznikla na SPŠE, rozšírenie na FI MUNI) — doplniť podľa potreby do .meta -->
 <section class="slide title" data-section="">
-  <h1>Názov prezentácie na dva riadky, ak je to potrebné</h1>
+  <h1>Výhody kombinovaného moderátora grafit–BeC pre kompaktný tóriový reaktor LFTR</h1>
   <hr>
-  <div class="meta">Erik M.<br>Škola / fakulta, mesto · 2026</div>
+  <div class="meta">Erik M.<br>Bratislava · 2026</div>
 </section>
 
-<!-- ═════════ SEKCIA 01 ═════════ -->
-<section class="slide divider" data-section="">
-  <div class="num">Sekcia 01</div>
-  <h1>Názov sekcie</h1>
-</section>
-
-<!-- Text + obrázok (pre prehodenie strán pridať class "flip") -->
-<section class="slide content" data-section="Sekcia 01">
-  <h2>Nadpis slidu</h2>
-  <div class="body">
-    <div class="text">
-      <p>Úvodný odsek s <b>kľúčovým pojmom</b> zvýrazneným tučným písmom.</p>
-      <p>Druhý odsek s doplňujúcim vysvetlením.</p>
-    </div>
-    <figure><img src="" alt="" hidden><figcaption>Obr. 1 — popis grafu (zdroj: vlastná produkcia)</figcaption></figure>
+<!-- 1.1 · 0:55 · tabuľka η pri 0,0253 eV (U-233 ≈ 2,29; U-235 ≈ 2,07; Pu-239 ≈ 2,11 — overiť), neutrónový rozpočet 2,29 − 2 = 0,29. Overiť verziu ENDF v titulku obrázka. -->
+<section class="slide figures one" data-section="1 · Intro">
+  <h2>The thorium cycle</h2>
+  <div class="grid">
+    <figure><img src="img/eta_thermal_comparison.png" alt=""><figcaption>Obr. 1 — Počet nových neutrónov na jednu absorpciu η v tepelnej oblasti: <sup>233</sup>U, <sup>235</sup>U, <sup>239</sup>Pu (ENDF/B-VIII.0, vlastná produkcia)</figcaption></figure>
   </div>
 </section>
-
-<!-- Odrážky -->
-<section class="slide bullets" data-section="Sekcia 01">
-  <h2>Nadpis s odrážkami</h2>
+<!-- 1.2 · 0:30 · SMR do 300 MWe (IAEA); prečo soľný tóriový reaktor sedí; veľkosť ako páka -->
+<section class="slide content" data-section="1 · Intro">
+  <h2>Small modular reactors</h2>
+  <div class="body">
+    <div class="text"><p>Text doplniť.</p></div>
+    <figure><img src="" alt="" hidden><figcaption>Obr. 2 — doplniť (voliteľné)</figcaption></figure>
+  </div>
+</section>
+<!-- 1.3 · 0:45 · ľahké jadrá, Be₂C vs. grafit, FLiBe napáda Be₂C -> grafitová bariéra; koľko cm? -->
+<section class="slide content flip" data-section="1 · Intro">
+  <h2>The idea of the thesis: a two-layer moderator</h2>
+  <div class="body">
+    <div class="text"><p>Text doplniť.</p></div>
+    <figure><img src="" alt="" hidden><figcaption>Schéma vrstiev: palivová soľ | grafit | Be₂C</figcaption></figure>
+  </div>
+</section>
+<!-- 2.1 · 0:55 · bez absolútnych čísel (stará hustota soli); 93 % tepelných štiepení v vonkajších 6 cm; radial_5.csv -->
+<section class="slide figures" data-section="2 · Previous studies">
+  <h2>The first geometries</h2>
+  <div class="grid">
+    <figure><img src="" alt="" hidden><figcaption>Grafitové jadro 35 cm</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Be₂C jadro</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Zmiešané jadro (10 cm grafit + Be₂C)</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Radiálny profil štiepení (35 cm jadro)</figcaption></figure>
+  </div>
+</section>
+<!-- 2.2 · 0:35 -->
+<section class="slide content" data-section="2 · Previous studies">
+  <h2>The channel lattice</h2>
+  <div class="body">
+    <div class="text"><p>Text doplniť.</p></div>
+    <figure><img src="" alt="" hidden><figcaption>Pôvodná hex-kanálová geometria (rovnaký farebný kód ako ostatné geometrie)</figcaption></figure>
+  </div>
+</section>
+<!-- 2.3 · 0:40 · nanoporézny grafit, pórový polomer < ≈0,35 µm pri 1 MPa; neutronika vs. materiálový limit -->
+<section class="slide bullets" data-section="2 · Previous studies">
+  <h2>A new barrier material</h2>
   <ul>
-    <li>Prvý bod</li>
-    <li>Druhý bod s <em>vedľajším dôrazom</em></li>
-    <li>Tretí bod</li>
+    <li>Text doplniť</li>
   </ul>
 </section>
-
-<!-- Mriežka obrázkov: triedy "one" | (predvolene 2) | "three"; počet <figure> je ľubovoľný -->
-<section class="slide figures" data-section="Sekcia 01">
-  <h2>Porovnanie dvoch grafov</h2>
+<!-- 3.1 · 0:50 · hustota soli 2,15 -> 3,12 g/cm³; porovnanie pri k = 1 -->
+<section class="slide figures" data-section="3 · New simulations">
+  <h2>Rebuilding the model</h2>
   <div class="grid">
-    <figure><img src="" alt="" hidden><figcaption>Graf A</figcaption></figure>
-    <figure><img src="" alt="" hidden><figcaption>Graf B</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Jednotková bunka (kanál v nekonečnej mriežke)</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Kritické UF₄: 2,5 % → 0,15 mol %</figcaption></figure>
   </div>
 </section>
-
-<!-- Rovnica -->
-<section class="slide equation" data-section="Sekcia 01">
-  <h2>Kľúčový vzťah</h2>
-  <div class="eq">
-    <div class="formula">η(E) = ν(E) · σ<sub>f</sub>(E) / σ<sub>a</sub>(E)</div>
-    <div class="where">η — počet nových neutrónov na jednu absorpciu; ν — neutróny na štiepenie; σ — účinný prierez</div>
+<!-- 3.2 · 0:55 -->
+<section class="slide figures three" data-section="3 · New simulations">
+  <h2>How thin can the graphite be?</h2>
+  <div class="grid">
+    <figure><img src="" alt="" hidden><figcaption>Breeding vs. hrúbka grafitu</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Hustota výkonu vs. hrúbka grafitu</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>U-233 na MW vs. hrúbka grafitu</figcaption></figure>
   </div>
 </section>
-
-<!-- Tabuľka parametrov (dva stĺpce tabuliek) -->
-<section class="slide table" data-section="Sekcia 01">
-  <h2>Parametre simulácií</h2>
-  <div class="cols">
-    <table><tr><th colspan="2">Geometria a palivo</th></tr>
-      <tr><td>Parameter</td><td>hodnota</td></tr><tr><td>Parameter</td><td>hodnota</td></tr></table>
-    <table><tr><th colspan="2">Nastavenia Monte Carlo</th></tr>
-      <tr><td>Parameter</td><td>hodnota</td></tr><tr><td>Parameter</td><td>hodnota</td></tr></table>
+<!-- 3.3 · 0:55 -->
+<section class="slide figures" data-section="3 · New simulations">
+  <h2>How thick should the Be₂C and the channel be?</h2>
+  <div class="grid">
+    <figure><img src="" alt="" hidden><figcaption>Breeding vs. hrúbka Be₂C steny (čiara na polomer kanála)</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Kritické UF₄ vs. hrúbka Be₂C steny</figcaption></figure>
   </div>
 </section>
-
-<!-- ═════════ SEKCIA 02 ═════════ -->
-<section class="slide divider" data-section="">
-  <div class="num">Sekcia 02</div>
-  <h1>Ďalšia sekcia</h1>
+<!-- 3.4 · 1:10 -->
+<section class="slide figures" data-section="3 · New simulations">
+  <h2>The full lattice</h2>
+  <div class="grid">
+    <figure><img src="" alt="" hidden><figcaption>Stará vs. nová mriežka</figcaption></figure>
+    <figure><img src="" alt="" hidden><figcaption>Breeding vs. počet kanálov</figcaption></figure>
+  </div>
 </section>
-
-<section class="slide content flip" data-section="Sekcia 02">
-  <h2>Slide s obrázkom vľavo</h2>
+<!-- 3.5 · 0:55 · ≈ 493 MWth, 246 kg U-233, breeding 1,009 pri ASSUMED 100 MW/m³ -->
+<section class="slide content" data-section="3 · New simulations">
+  <h2>The result, its limits, where it could be used</h2>
   <div class="body">
-    <div class="text"><p>Text vpravo od obrázka.</p></div>
-    <figure><img src="" alt="" hidden><figcaption>Obr. 2 — popis</figcaption></figure>
+    <div class="text"><p>Text doplniť.</p></div>
+    <figure><img src="" alt="" hidden><figcaption>Návrh: R = 12,5 cm, 91 kanálov, reflektor 20 cm</figcaption></figure>
   </div>
 </section>
-
-<!-- ═════════ ZÁVER ═════════ -->
+<!-- 4 · 0:10 -->
 <section class="slide end" data-section="">
   <h1>Ďakujem za pozornosť</h1>
-  <div class="meta" style="margin-top:28px;color:var(--muted);font-size:24px">Erik M. · 2026</div>
+  <div class="meta" style="margin-top:28px;color:var(--muted);font-size:24px">Erik M. · Bratislava · 2026<br>FJFI ČVUT a Metacentrum</div>
 </section>
 
-<section class="slide sources" data-section="Zdroje">
-  <h2>Zdroje</h2>
+<!-- ═════════ BACKUP (Q&A, 5 min) ═════════ -->
+<section class="slide divider" data-section="">
+  <div class="num">Backup</div>
+  <h1>Backup slides</h1>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>What k = 1 means; why Monte Carlo is trusted</h2>
   <ul>
-    <li><b>Simulácie</b> — OpenMC Monte Carlo Particle Transport Code, openmc.org</li>
-    <li><b>Jadrové dáta</b> — ENDF/B-VIII.0, nndc.bnl.gov/endf</li>
-    <li><b>Vlastná produkcia</b> — grafy a simulačné výsledky, 2025–2026</li>
+    <li>Text doplniť</li>
+  </ul>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>Why the salt density was wrong</h2>
+  <ul>
+    <li>Text doplniť</li>
+  </ul>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>Be₂C density: crystal vs. sintered</h2>
+  <ul>
+    <li>Text doplniť</li>
+  </ul>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>The 100 MW/m³ placeholder</h2>
+  <ul>
+    <li>Text doplniť</li>
+  </ul>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>Breeding-proxy caveats</h2>
+  <ul>
+    <li>Text doplniť</li>
+  </ul>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>Why graphite as the barrier; Be toxicity; FLiBe/Be₂C chemistry</h2>
+  <ul>
+    <li>Text doplniť</li>
+  </ul>
+</section>
+<section class="slide bullets" data-section="Backup">
+  <h2>Interpolation matrix / LHS from the old study</h2>
+  <ul>
+    <li>Text doplniť</li>
   </ul>
 </section>
 
