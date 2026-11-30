@@ -119,15 +119,24 @@ body.overview .tag,body.overview #bar{display:none}
 .smr.st1 .hero{left:var(--tx,0);top:var(--ty,0);width:var(--tw,1280px);height:var(--th,720px);outline-color:var(--rule)}
 
 
-/* ===== Slide 5: vrstvy (soľ | grafit | Be₂C) ===== */
+/* ===== Slide 5: vrstvy (soľ | grafit | Be₂C), 2 kroky =====
+   krok 0: soľ a Be₂C vedľa seba;  krok 1: Be₂C dostane gradient sivá -> zelená (F⁻ vyťahuje Be);
+   krok 2: farba späť, vrstvy sa rozídu a vsunie sa tenký grafit. Popisky sú vo vrstvách počas celej animácie. */
 .layers{--c-salt:#d9a441;--c-gr:#6f7885;--c-be:#7fc79a}
 .layers .stagebox{flex:1;min-height:0}
 .layers svg{width:100%;height:100%}
 .layers rect{stroke:var(--bg);stroke-width:3}
 .layers .salt{fill:var(--c-salt)} .layers .gr{fill:var(--c-gr)} .layers .be{fill:var(--c-be)}
-.layers .gr{width:560px;transition:width .9s cubic-bezier(.4,0,.2,1)}                 /* hrubý grafit sa zúži */
-.layers .be{transform:translateX(640px);transition:transform .9s cubic-bezier(.4,0,.2,1) .55s}  /* Be₂C vsunutý sprava (mimo zábery na začiatku) */
-.layers.st1 .gr{width:56px} .layers.st1 .be{transform:none}
+.layers text{font-family:var(--font);font-weight:600;font-size:34px;text-anchor:middle;dominant-baseline:central;fill:#14171c;stroke:none}
+.layers .gr-g text{font-size:28px;fill:#fff}
+.layers .salt-g,.layers .be-g{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.layers .salt-g{transform:translateX(28px)}                    /* na začiatku sa vrstvy dotýkajú (medzera pre grafit je zavretá) */
+.layers .be-g{transform:translateX(-28px)}
+.layers .grad{opacity:0;transition:opacity .6s}                /* gradient je navrchu zelenej vrstvy */
+.layers[data-st="1"] .grad{opacity:1}
+.layers .gr-g{opacity:0;transform:scaleX(.2);transform-box:fill-box;transform-origin:center;transition:opacity .5s,transform .5s}
+.layers.st2 .salt-g,.layers.st2 .be-g{transform:none;transition-delay:.6s}
+.layers.st2 .gr-g{opacity:1;transform:none;transition-delay:1.4s}
 
 /* ===== Tlač: 1 slide = 1 strana ===== */
 @page{size:1280px 720px;margin:0}
@@ -199,21 +208,39 @@ body.overview .tag,body.overview #bar{display:none}
     </div>
     <div class="figcol">
       <div class="figph"></div>
-      <figcaption>Obr. 2 — Konvenčný reaktor, SMR a mikroreaktor. © IAEA<sup><a href="https://www.iaea.org/newscenter/news/what-are-small-modular-reactors-smrs" target="_blank" rel="noopener">dostupné tu</a></sup></figcaption>
+      <figcaption>Obr. 2 — Konvenčný reaktor, SMR a mikroreaktor. © IAEA · <a href="https://www.iaea.org/newscenter/news/what-are-small-modular-reactors-smrs" target="_blank" rel="noopener">dostupné tu</a></figcaption>
     </div>
   </div>
   <img class="hero" src="img/smr-sizes.png" alt="Porovnanie konvenčného reaktora, SMR a mikroreaktora">
 </section>
-<!-- 1.3 · 0:45 · Dvojvrstvový moderátor — animovaný diagram bez textu, 1 krok (klik):
-     0: palivová soľ | hrubý grafit;  1: grafit sa zúži na tenkú vrstvu a sprava vsunie Be₂C.
+<!-- 1.3 · 0:45 · Dvojvrstvový moderátor — animovaný diagram s popiskami, 2 kroky (klik):
+     0: palivová soľ FLiBe | Be₂C vedľa seba;
+     1: Be₂C dostane gradient sivá (pri soli) -> zelená (fluoridové anióny F⁻ vyťahujú Be z Be₂C);
+     2: farba späť, vrstvy sa rozídu a medzi ne sa vsunie tenký grafit.
      Polohy a farby: CSS .layers (premenné --c-salt, --c-gr, --c-be). Pomer šírok je ilustračný, nie mierka. -->
-<section class="slide layers" data-section="1 · Úvod" data-steps="1" data-st="0">
+<section class="slide layers" data-section="1 · Úvod" data-steps="2" data-st="0">
   <h2>Myšlienka práce: dvojvrstvový moderátor</h2>
   <div class="stagebox">
-    <svg viewBox="0 0 1104 420" aria-label="Palivová soľ, grafit a Be₂C">
-      <rect class="be" x="538" y="20" width="504" height="380"/>
-      <rect class="salt" x="62" y="20" width="420" height="380"/>
-      <rect class="gr" x="482" y="20" height="380"/>
+    <svg viewBox="0 0 1104 420" aria-label="Palivová soľ FLiBe, grafit a Be₂C">
+      <defs>
+        <linearGradient id="beGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" style="stop-color:var(--c-gr)"/>
+          <stop offset="1" style="stop-color:var(--c-be)"/>
+        </linearGradient>
+      </defs>
+      <g class="salt-g">
+        <rect class="salt" x="62" y="20" width="420" height="380"/>
+        <text x="272" y="210">Soľ FLiBe</text>
+      </g>
+      <g class="be-g">
+        <rect class="be" x="538" y="20" width="504" height="380"/>
+        <rect class="grad" x="538" y="20" width="504" height="380" fill="url(#beGrad)"/>
+        <text x="790" y="210">Be₂C</text>
+      </g>
+      <g class="gr-g">
+        <rect class="gr" x="482" y="20" width="56" height="380"/>
+        <text x="510" y="210" transform="rotate(-90 510 210)">Grafit</text>
+      </g>
     </svg>
   </div>
 </section>
