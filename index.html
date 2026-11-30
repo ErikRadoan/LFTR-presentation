@@ -57,6 +57,7 @@ figure:not(:has(img)):not(:has(svg)):before{content:"[ obrázok ]";flex:1;displa
 .divider .num{font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .divider h1{margin-top:12px;max-width:900px}
 .content .text{flex:0 0 42%} .content figure{flex:1}
+.content .text.res li{font-size:24px;line-height:1.4} .content .text.res li+li{margin-top:14px}
 .content.flip .body{flex-direction:row-reverse}
 .figures .grid{flex:1;min-height:0;display:grid;gap:28px 36px;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
 .figures.three .grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}
@@ -379,7 +380,6 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
     <figure><img src="img/web_mnozenie.png" alt="Ukazovateľ množenia vs. hrúbka Be₂C steny"><figcaption>Ukazovateľ množenia vrcholí pri w = 1–2 cm a nad 3 cm rýchlo klesá.</figcaption></figure>
     <figure><img src="img/web_uf4.png" alt="Kritické UF₄ vs. hrúbka Be₂C steny"><figcaption>Potrebné UF₄ je najnižšie pri w = 3–6 cm; zvolené w = 2 cm je kompromis.</figcaption></figure>
   </div>
-  <p class="note">Grafit 2 cm, Be₂C 2,20 g/cm³. Pôvodná práca: vrstva Be₂C ≈ 21,5 cm.</p>
 </section>
 <!-- 3.4 · 1:10 -->
 <section class="slide figures two" data-section="3 · Nové simulácie">
@@ -399,7 +399,14 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
 <section class="slide content" data-section="3 · Nové simulácie">
   <h2>Výsledok, jeho limity a využitie</h2>
   <div class="body">
-    <div class="text"><p>Text doplniť.</p></div>
+    <div class="text res">
+      <ul>
+        <li><b>Návrh:</b> R = 12,5 cm, 91 kanálov, reflektor 20 cm → ≈ 493 MWth a 246 kg ²³³U</li>
+        <li><b>Rozmery:</b> Ø 3,6 m, výška zóny 2 m, v rozsahu SMR; výkon pod ich hornou hranicou</li>
+        <li><b>Limity:</b> výkon platí pre predpokladaných 100 MW/m³; množenie 1,009 je pre čerstvé palivo, reálne nižšie</li>
+        <li><b>Ďalej:</b> depletácia — Pa-233, produkty štiepenia, ⁶Li z Be(n,α)</li>
+      </ul>
+    </div>
     <figure><img src="img/navrhy_vykon.png" alt="Návrhové možnosti: tepelný výkon"><figcaption>Reflektor 20 cm, grafit 0,5 cm, w = 2 cm. V stĺpcoch: ukazovateľ množenia.<small>Výkon pri predpokladaných 100 MW/m³ — len na porovnanie, všetky hodnoty MW sa škálujú lineárne s touto hodnotou.</small></figcaption></figure>
   </div>
 </section>
