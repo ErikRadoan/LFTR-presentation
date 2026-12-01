@@ -212,6 +212,27 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
   <h1>Intriky kombinovaného moderátora vo špeciálnom reaktore</h1>
 </section>
 
+<!-- 1.2 · 0:30 · SMR — animovaný slide (1 krok): na začiatku obrázok cez celú obrazovku, po kliknutí sa zmenší na miesto (.figph) a objavia sa body.
+     Mechanika: <img class="hero"> je absolútne pozicionovaný; pozíciu cieľa (.figph) zmeria JS (measureFly) do CSS premenných --tx/--ty/--tw/--th.
+     Zdroje čísel: IAEA — SMR do 300 MWe na jednotku; tepelný výkon a rozmery zóny nie sú formálne definované (odhad / typické hodnoty, viď body). -->
+<section class="slide smr" data-section="1 · Úvod" data-steps="1" data-st="0">
+  <h2>Malé modulárne reaktory</h2>
+  <div class="body">
+    <div class="text">
+      <ul>
+        <li><b>Elektrický výkon:</b> do 300 MWe na jednotku (IAEA)</li>
+        <li><b>Tepelný výkon:</b> formálny limit neexistuje; ≈ 700–900 MWth pri 300 MWe a účinnosti 33–43 %</li>
+        <li><b>Aktívna zóna:</b> formálny limit neexistuje; typické vodou chladené SMR majú zónu vysokú ≈ 2–3,6 m, objem ≈ 5–10 m³</li>
+      </ul>
+    </div>
+    <div class="figcol">
+      <div class="figph"></div>
+      <figcaption>Obr. 2 — Konvenčný reaktor, SMR a mikroreaktor. © IAEA · <a href="https://www.iaea.org/newscenter/news/what-are-small-modular-reactors-smrs" target="_blank" rel="noopener">dostupné tu</a></figcaption>
+    </div>
+  </div>
+  <img class="hero" src="img/smr-sizes.png" alt="Porovnanie konvenčného reaktora, SMR a mikroreaktora">
+</section>
+
 <!-- 1.1 · 0:55 · tabuľka η pri 0,0253 eV (U-233 ≈ 2,29; U-235 ≈ 2,07; Pu-239 ≈ 2,11 — overiť), neutrónový rozpočet 2,29 − 2 = 0,29. Overiť verziu ENDF v titulku obrázka. -->
 <section class="slide figures one" data-section="1 · Úvod">
   <h2>Tóriový cyklus</h2>
@@ -248,26 +269,7 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
   </div>
 </section>
 
-<!-- 1.2 · 0:30 · SMR — animovaný slide (1 krok): na začiatku obrázok cez celú obrazovku, po kliknutí sa zmenší na miesto (.figph) a objavia sa body.
-     Mechanika: <img class="hero"> je absolútne pozicionovaný; pozíciu cieľa (.figph) zmeria JS (measureFly) do CSS premenných --tx/--ty/--tw/--th.
-     Zdroje čísel: IAEA — SMR do 300 MWe na jednotku; tepelný výkon a rozmery zóny nie sú formálne definované (odhad / typické hodnoty, viď body). -->
-<section class="slide smr" data-section="1 · Úvod" data-steps="1" data-st="0">
-  <h2>Malé modulárne reaktory</h2>
-  <div class="body">
-    <div class="text">
-      <ul>
-        <li><b>Elektrický výkon:</b> do 300 MWe na jednotku (IAEA)</li>
-        <li><b>Tepelný výkon:</b> formálny limit neexistuje; ≈ 700–900 MWth pri 300 MWe a účinnosti 33–43 %</li>
-        <li><b>Aktívna zóna:</b> formálny limit neexistuje; typické vodou chladené SMR majú zónu vysokú ≈ 2–3,6 m, objem ≈ 5–10 m³</li>
-      </ul>
-    </div>
-    <div class="figcol">
-      <div class="figph"></div>
-      <figcaption>Obr. 2 — Konvenčný reaktor, SMR a mikroreaktor. © IAEA · <a href="https://www.iaea.org/newscenter/news/what-are-small-modular-reactors-smrs" target="_blank" rel="noopener">dostupné tu</a></figcaption>
-    </div>
-  </div>
-  <img class="hero" src="img/smr-sizes.png" alt="Porovnanie konvenčného reaktora, SMR a mikroreaktora">
-</section>
+
 <!-- 1.3 · 0:45 · Dvojvrstvový moderátor — animovaný diagram s popiskami, 2 kroky (klik):
      0: palivová soľ FLiBe | Be₂C vedľa seba;
      1: Be₂C dostane gradient sivá (pri soli) -> zelená; v soli sa objavia F⁻ so šípkami k Be₂C (fluoridové anióny vyťahujú Be z Be₂C);
