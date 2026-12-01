@@ -53,6 +53,8 @@ figure:not(:has(img)):not(:has(svg)):before{content:"[ obrázok ]";flex:1;displa
 .title{justify-content:center}
 .title h1{max-width:1100px;font-size:50px} .title .meta{margin-top:40px;color:var(--muted);font-size:24px;line-height:1.5}
 .title hr{width:96px;border:0;border-top:3px solid var(--accent);margin:32px 0 0}
+.title .hl{border-radius:8px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color .5s,color .5s}
+.title[data-st="1"] .hl{background:var(--accent);color:var(--bg)}
 .divider{justify-content:center}
 .divider .num{font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .divider h1{margin-top:12px;max-width:900px}
@@ -87,11 +89,11 @@ body.overview .tag,body.overview #bar{display:none}
 .budget .shape{transition:opacity .6s, transform .6s;transform-box:fill-box;transform-origin:center}  /* vnútorná = miznutie */
 .budget .nfill{fill:var(--accent)} .budget .nring{fill:none;stroke:var(--accent);stroke-width:3}
 .budget .nlab{fill:var(--bg);font-family:var(--serif);font-style:italic;font-size:40px;text-anchor:middle;dominant-baseline:central}
-/* polohy (user units viewBox 1104×400): krok 0 -> tri neutróny, 1 -> A zmizne, 2 -> B zmizne, 3+ -> C sa posunie doľava pre text */
+/* polohy (user units viewBox 1104×400): krok 0 -> tri neutróny, 1 -> A zmizne, 2 -> B zmizne, 3+ -> C sa posunie na 420 a straty na 560, aby bol konečný stav v strede */
 .budget .A{transform:translate(362px,215px)} .budget .B{transform:translate(552px,215px)} .budget .C{transform:translate(742px,215px)}
 .budget.st1 .B{transform:translate(462px,215px)} .budget.st1 .C{transform:translate(642px,215px)}
 .budget.st2 .B{transform:translate(552px,215px)} .budget.st2 .C{transform:translate(552px,215px)}
-.budget.st3 .C{transform:translate(220px,215px)}
+.budget.st3 .C{transform:translate(420px,215px)}
 .budget.st1 .A .shape{opacity:0;transform:scale(.4)}
 .budget.st2 .B .shape{opacity:0;transform:scale(.4)}
 .budget.st1 .B{transform:translate(462px,215px)} .budget.st2 .B{transform:translate(552px,215px)}
@@ -216,9 +218,9 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
   <div class="meta">Erik M.<br>Bratislava · 2026</div>
 </section>
 
-<!-- PRÍVETIVÝ ÚVOD PRE NETECHNICKÉ PUBLIKUM — vložené 2026-12-01, len titulok, bez mena/školy/mesta -->
-<section class="slide title" data-section="">
-  <h1>Intriky kombinovaného moderátora vo špeciálnom reaktore</h1>
+<!-- PRÍVETIVÝ ÚVOD PRE NETECHNICKÉ PUBLIKUM — vložené 2026-12-01, len titulok, bez mena/školy/mesta. Po kliknutí sa zvýrazní „špeciálnom reaktore" (krok 1, .hl). -->
+<section class="slide title" data-section="" data-steps="1" data-st="0">
+  <h1>Intriky kombinovaného moderátora vo <span class="hl">špeciálnom reaktore</span></h1>
 </section>
 
 <!-- 1.2 · 0:30 · SMR — animovaný slide (1 krok): na začiatku obrázok cez celú obrazovku, po kliknutí sa zmenší na miesto (.figph) a objavia sa body.
@@ -265,7 +267,7 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
            l1 = prvky periodickej tabuľky Xe-135 a Sm-149 (neutrónové jedy);
            l2 = piktogram úniku (škatuľka so šípkou von);
            l3 = prvok periodickej tabuľky Pa-233. -->
-      <g transform="translate(360,215)">
+      <g transform="translate(560,215)">
         <line class="lline" x1="-20" y1="-160" x2="-20" y2="160"/>
         <g class="loss l1">
           <g class="tile">
@@ -302,6 +304,11 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
       </g>
     </svg>
   </div>
+</section>
+
+<!-- REPRÍZA TITULKU — vložené 2026-12-01: po vysvetlení špeciálneho reaktora (slidy 3–5) sa titulok vráti a po kliknutí sa zvýrazní „kombinovaného moderátora" ako prechod k ďalšej časti -->
+<section class="slide title" data-section="" data-steps="1" data-st="0">
+  <h1>Intriky <span class="hl">kombinovaného moderátora</span> vo špeciálnom reaktore</h1>
 </section>
 
 <!-- 1.3 · 0:45 · Dvojvrstvový moderátor — animovaný diagram s popiskami, 2 kroky (klik):
