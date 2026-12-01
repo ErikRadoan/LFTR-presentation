@@ -169,6 +169,7 @@ body.overview .tag,body.overview #bar{display:none}
 .figures.two .grid{align-items:start;grid-auto-rows:min-content}
 .figures.two figure img{flex:none;height:auto;max-height:470px}
 .figures.two figcaption small{display:block;font-size:16px;margin-top:4px}
+.figures .lightcard img{background:#fff;border-radius:14px;padding:28px 32px}  /* logo s tmavým textom na svetlej karte (tmavá téma) */
 .figures .note{font-size:17px;color:var(--muted);margin-top:14px}
 
 /* ===== Schémy geometrie (inline SVG vo <figure class="geo">); farby rovnaké ako na slide 5 ===== */
@@ -352,6 +353,24 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
     </svg>
   </div>
 </section>
+
+<!-- GEOMETRIA V CASCADE — vložené 2026-12-01: 3D model hexagonálnej mriežky palivových prútikov -->
+<section class="slide figures one" data-section="1 · Úvod">
+  <h2>Hexagonálna mriežka palivových prútikov</h2>
+  <div class="grid">
+    <figure><img src="img/cascade_hexlattice.png" alt="Hexagonálna mriežka palivových prútikov v Cascade"><figcaption>Model v Cascade: UO₂ pelety s grafitovým plášťom, 74 prútikov</figcaption></figure>
+  </div>
+</section>
+
+<!-- OPENMC — vložené 2026-12-01: logo Monte Carlo kódu + fotka z dielne -->
+<section class="slide figures two" data-section="1 · Úvod">
+  <h2>OpenMC</h2>
+  <div class="grid">
+    <figure class="lightcard"><img src="img/openmc_logo.png" alt="Logo OpenMC"><figcaption>Monte Carlo kód pre neutrónový transport</figcaption></figure>
+    <figure><img src="img/workshop.jpg" alt="Práca v dielni"></figure>
+  </div>
+</section>
+
 <!-- 2.1 · 0:55 · bez absolútnych čísel (stará hustota soli); 93 % tepelných štiepení v vonkajších 6 cm; radial_5.csv -->
 <section class="slide figures two" data-section="2 · Predchádzajúce štúdie">
   <h2>Prvé geometrie</h2>
