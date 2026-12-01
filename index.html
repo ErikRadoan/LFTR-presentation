@@ -100,6 +100,15 @@ body.overview .tag,body.overview #bar{display:none}
 .budget.st3 .lline{opacity:1}
 .budget.st3 .l1,.budget.st4 .l2,.budget.st5 .l3{opacity:1;transform:none}
 .budget.st4 .l1,.budget.st5 .l1,.budget.st5 .l2{opacity:1;transform:none}
+/* prvky periodickej tabuľky a piktogram úniku (straty na slide 5) */
+.budget .tile rect{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
+.budget .tile .z,.budget .tile .a{font-size:15px;fill:var(--muted)}
+.budget .tile .a{text-anchor:end}
+.budget .tile .sym{font-size:34px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.budget .tile .nm{font-size:12px;fill:var(--muted);text-anchor:middle}
+.budget .leak rect{fill:none;stroke:var(--ink);stroke-width:3}
+.budget .leak line{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.budget .leak polygon{fill:var(--ink)}
 /* popisok pod neutrónmi: presne jeden z c0..c3 je viditeľný podľa kroku */
 .budget .caps{height:100px;position:relative;text-align:center}
 .budget .cap{position:absolute;inset:0;opacity:0;transition:opacity .5s;font-size:30px;line-height:1.35}
@@ -252,12 +261,44 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
       <g class="pos B"><g class="shape"><circle r="62" class="nfill"/><text class="nlab">n</text></g></g>
       <!-- neutrón C: 0,3 = okraj + výsek 108° (30 % kruhu) od hora v smere hodín -->
       <g class="pos C"><g class="shape"><circle r="62" class="nring"/><path class="nfill" d="M0,0 L0,-62 A62,62 0 0 1 58.96,19.16 Z"/></g></g>
-      <!-- text strát vedľa C (krok 3, 4, 5) -->
+      <!-- text strát vedľa C (krok 3, 4, 5):
+           l1 = prvky periodickej tabuľky Xe-135 a Sm-149 (neutrónové jedy);
+           l2 = piktogram úniku (škatuľka so šípkou von);
+           l3 = prvok periodickej tabuľky Pa-233. -->
       <g transform="translate(360,215)">
         <line class="lline" x1="-20" y1="-70" x2="-20" y2="70"/>
-        <text class="loss l1" x="0" y="-52" dominant-baseline="central">Parazitná absorpcia v neutrónových jedoch</text>
-        <text class="loss l2" x="0" y="0" dominant-baseline="central">Únik neutrónov</text>
-        <text class="loss l3" x="0" y="52" dominant-baseline="central">Absorpcia v protaktíniu</text>
+        <g class="loss l1">
+          <g class="tile">
+            <rect x="0" y="-96" width="84" height="88" rx="5"/>
+            <text class="z" x="8" y="-75">54</text>
+            <text class="a" x="76" y="-75">135</text>
+            <text class="sym" x="42" y="-41">Xe</text>
+            <text class="nm" x="42" y="-20">Xenón</text>
+          </g>
+          <g class="tile">
+            <rect x="92" y="-96" width="84" height="88" rx="5"/>
+            <text class="z" x="100" y="-75">62</text>
+            <text class="a" x="168" y="-75">149</text>
+            <text class="sym" x="134" y="-41">Sm</text>
+            <text class="nm" x="134" y="-20">Samárium</text>
+          </g>
+        </g>
+        <g class="loss l2">
+          <g class="leak">
+            <rect x="0" y="-24" width="48" height="48"/>
+            <line x1="56" y1="0" x2="132" y2="0"/>
+            <polygon points="132,0 118,-8 118,8"/>
+          </g>
+        </g>
+        <g class="loss l3">
+          <g class="tile">
+            <rect x="0" y="8" width="84" height="88" rx="5"/>
+            <text class="z" x="8" y="29">91</text>
+            <text class="a" x="76" y="29">233</text>
+            <text class="sym" x="42" y="63">Pa</text>
+            <text class="nm" x="42" y="84">Protaktínium</text>
+          </g>
+        </g>
       </g>
     </svg>
   </div>
