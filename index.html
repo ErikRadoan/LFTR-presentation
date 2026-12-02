@@ -539,13 +539,14 @@ body.overview .figures.two figure{flex-grow:1!important;opacity:1!important}
 const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const N = slides.length;
+const M = (() => { const e = slides.findIndex(s => s.classList.contains('end')); return e >= 0 ? e + 1 : N; })();   /* počítané slidy: po Ďakujem (vrátane); záloha sa nečísluje */
 let cur = 0;
 
-/* Pätička: sekcia (hore vľavo), číslo slidu (dole vpravo). Titulný a záverečný slide ich nemajú. */
+/* Pätička: číslo slidu (dole vpravo). Titulné slidy a záloha ho nemajú. */
 slides.forEach((s, i) => {
   const sec = s.dataset.section;
   /* názov sekcie sa už nezobrazuje (data-section je len poznámka v súbore) */
-  if (!s.classList.contains('title')) s.insertAdjacentHTML('beforeend', `<div class="counter">${i + 1} / ${N}</div>`);
+  if (!s.classList.contains('title') && i < M) s.insertAdjacentHTML('beforeend', `<div class="counter">${i + 1} / ${M}</div>`);
   /* skryté <img src=""> sa neukazujú -> platí placeholder; ak má img src, hidden sa odstráni */
   s.querySelectorAll('img[hidden]').forEach(im => { if (im.getAttribute('src')) im.hidden = false; else im.remove(); });
 });
